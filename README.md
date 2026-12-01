@@ -18,4 +18,7 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
+Build number 0_3. Created by Khalil Shabazz, assembled by Claude.
+
+
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
