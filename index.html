@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chromatic Engine II</title>
+<title>Chromatic Engine III</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +167,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
     <div class="card mid"><div class="k">◆ Midpoint</div><div class="L" id="midL">–</div><div class="deg" id="midD"></div><div class="sub" id="midS"></div><div class="edge" id="midE"></div></div>
   </section>
 
-  <div class="loc"><span>Sun letter for <b id="placeName"></b> · <span id="coords" style="font-family:var(--mono);font-size:12.5px"></span></span><button id="editLoc" type="button">Change location</button></div>
+  <div class="loc"><span>Sun and Moon letters for <b id="placeName"></b> · <span id="coords" style="font-family:var(--mono);font-size:12.5px"></span></span><button id="editLoc" type="button">Change location</button></div>
   <form class="locform" id="locForm" hidden>
     <label class="full">Place name<input id="fPlace" autocomplete="off"></label>
     <label>Latitude<input id="fLat" inputmode="decimal" placeholder="37.56"></label>
@@ -198,7 +198,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_3 · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_4 · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -522,17 +522,19 @@ function rot(g,deg,last){let d=deg;if(last!==null){let diff=norm(deg-norm(last))
 
 function compute(){
   const now=viewAt||new Date();
-  const phase=Astronomy.MoonPhase(now);            // 0 = New Moon, 180 = Full Moon
-  const moonDeg=norm(180+phase);                     // New Moon sits at 180°, Full Moon at 0°
+  const phase=Astronomy.MoonPhase(now);            // 0 = New Moon, 180 = Full Moon (used only for the phase name)
   const obs=new Astronomy.Observer(loc.lat,loc.lon,0);
+  const meq=Astronomy.Equator(Astronomy.Body.Moon,now,obs,true,true);
+  const mhor=Astronomy.Horizon(now,obs,meq.ra,meq.dec,"normal");
+  const moonDeg=norm(mhor.azimuth);                   // the Moon's actual compass bearing from true north
   const eq=Astronomy.Equator(Astronomy.Body.Sun,now,obs,true,true);
   const hor=Astronomy.Horizon(now,obs,eq.ra,eq.dec,"normal");
   const sunDeg=norm(hor.azimuth);                     // compass bearing from true north
   const sL=letterOf(sunDeg),mL=letterOf(moonDeg);
   $("sunL").textContent=sL;$("moonL").textContent=mL;
   $("sunD").textContent=sunDeg.toFixed(1)+"°";$("moonD").textContent=moonDeg.toFixed(1)+"°";
-  $("sunS").textContent="At your location";
-  $("moonS").textContent=PHASES[Math.floor(norm(phase+22.5)/45)%8];
+  $("sunS").textContent=hor.altitude>0?`Above the horizon · ${hor.altitude.toFixed(0)}° up`:`Below the horizon · ${hor.altitude.toFixed(0)}°`;
+  $("moonS").textContent=PHASES[Math.floor(norm(phase+22.5)/45)%8]+" · "+(mhor.altitude>0?`${mhor.altitude.toFixed(0)}° up`:"below the horizon");
   $("sunE").textContent=edgeNote(sunDeg);$("moonE").textContent=edgeNote(moonDeg);
   letterEls.forEach((t,i)=>{const on=LET[i]===sL||LET[i]===mL;t.setAttribute("fill",LET[i]===sL?"var(--sun)":LET[i]===mL?"var(--moon)":"var(--muted)");t.setAttribute("font-size",on?19:15)});
   lastSun=rot(sunM,sunDeg,lastSun);lastMoon=rot(moonM,moonDeg,lastMoon);
@@ -561,12 +563,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 // ---- Find a Time ----
 const sd=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
-function bodyDeg(body,t){
-  if(body==="moon")return norm(180+Astronomy.MoonPhase(t));
-  const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body.Sun,t,o,true,true);
-  return norm(Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal").azimuth)}
-function sunAlt(t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body.Sun,t,o,true,true);return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal").altitude}
-const SPAN={moon:{days:62,step:120},sun:{days:7,step:5}};
+function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(body==="moon"?Astronomy.Body.Moon:Astronomy.Body.Sun,t,o,true,true);
+  return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal")}
+function bodyDeg(body,t){return norm(bodyHor(body,t).azimuth)}
+const SPAN={moon:{days:7,step:5},sun:{days:7,step:5}};
 function crossings(body,target,from,max){
   const {days,step}=SPAN[body],st=step*6e4,end=from.getTime()+days*864e5,out=[];
   let t0=from.getTime(),d0=sd(bodyDeg(body,new Date(t0)),target);
@@ -594,13 +594,13 @@ const pad=n=>String(n).padStart(2,"0");
 function nowLocal(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 LET.forEach(l=>{const o=document.createElement("option");o.value=o.textContent=l;$("fLetter").appendChild(o)});
 $("fFrom").value=nowLocal();
-function fHint(){const sun=$("fBody").value==="sun";
-  $("fHint").textContent=(sun?`Sun times are for ${loc.place}, and the search covers the next 7 days. Change location above to search somewhere else.`:"The Moon's degree comes from its phase, so the time is the same everywhere. The search covers the next two lunar months.")+" Times are shown in your device's time zone."}
+function fHint(){const nm=$("fBody").value==="sun"?"Sun":"Moon";
+  $("fHint").textContent=`${nm} times are for ${loc.place}, and the search covers the next 7 days. Change location above to search somewhere else.`+" Times are shown in your device's time zone."}
 function fMode(){const deg=$("fMode").value==="deg";$("fDegWrap").hidden=!deg;$("fLetterWrap").hidden=deg}
 $("fBody").onchange=fHint;$("fMode").onchange=fMode;$("fNow").onclick=()=>{$("fFrom").value=nowLocal()};
 $("editLoc").addEventListener("click",()=>setTimeout(fHint,0));$("locForm").addEventListener("submit",()=>setTimeout(fHint,0));
 fHint();fMode();
-const altNote=t=>{const a=sunAlt(t);return a>0?`Sun above the horizon (${a.toFixed(0)}° up)`:`Sun below the horizon (${a.toFixed(0)}°)`};
+const altNote=(body,t)=>{const a=bodyHor(body,t).altitude,nm=body==="sun"?"Sun":"Moon";return a>0?`${nm} above the horizon (${a.toFixed(0)}° up)`:`${nm} below the horizon (${a.toFixed(0)}°)`};
 $("findForm").onsubmit=e=>{e.preventDefault();$("fErr").textContent="";
   if(!window.Astronomy){$("fErr").textContent="The sky calculator didn't load. Reopen the page and try again.";return}
   const body=$("fBody").value,mode=$("fMode").value,name=body==="sun"?"Sun":"Moon";
@@ -610,11 +610,11 @@ $("findForm").onsubmit=e=>{e.preventDefault();$("fErr").textContent="";
   $("fOut").innerHTML='<div class="empty">Searching…</div>';
   setTimeout(()=>{let html="";
     if(mode==="deg"){
-      const hits=crossings(body,deg,from,body==="sun"?7:2);
-      html=`<h3>${name} at ${deg.toFixed(1)}° (letter ${letterOf(deg)})</h3>`+(hits.length?`<ul class="res">${hits.map(t=>`<li><b>${fmt(t)}</b>${body==="sun"?`<span>${altNote(t)}</span>`:""}<button type="button" data-at="${+t}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't reach ${deg.toFixed(1)}° in the search window${body==="sun"?" from this location":""}.</p>`);
+      const hits=crossings(body,deg,from,7);
+      html=`<h3>${name} at ${deg.toFixed(1)}° (letter ${letterOf(deg)})</h3>`+(hits.length?`<ul class="res">${hits.map(t=>`<li><b>${fmt(t)}</b><span>${altNote(body,t)}</span><button type="button" data-at="${+t}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't reach ${deg.toFixed(1)}° in the search window from this location.</p>`);
     }else{
-      const L=$("fLetter").value,vis=letterVisits(body,L,from,body==="sun"?7:2);
-      html=`<h3>${name} in letter ${L} (${(LET.indexOf(L)*W).toFixed(1)}°–${((LET.indexOf(L)+1)*W).toFixed(1)}°)</h3>`+(vis.length?`<ul class="res">${vis.map(v=>`<li><b>${v.now?"Already in "+L+" at your start time":"Enters "+fmt(v.start)}</b><span>${v.open?"Still in "+L+" at the end of the search window":"Leaves "+fmt(v.end)+" · "+dur(v.end-v.start)+" in "+L}</span><button type="button" data-at="${+v.start+(v.now?0:30000)}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't pass through ${L} in the search window${body==="sun"?" from this location":""}.</p>`);
+      const L=$("fLetter").value,vis=letterVisits(body,L,from,7);
+      html=`<h3>${name} in letter ${L} (${(LET.indexOf(L)*W).toFixed(1)}°–${((LET.indexOf(L)+1)*W).toFixed(1)}°)</h3>`+(vis.length?`<ul class="res">${vis.map(v=>`<li><b>${v.now?"Already in "+L+" at your start time":"Enters "+fmt(v.start)}</b><span>${v.open?"Still in "+L+" at the end of the search window":"Leaves "+fmt(v.end)+" · "+dur(v.end-v.start)+" in "+L}</span><button type="button" data-at="${+v.start+(v.now?0:30000)}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't pass through ${L} in the search window from this location.</p>`);
     }
     $("fOut").innerHTML=`<article class="post">${html}</article>`},20)};
 function showAt(t){viewAt=t;$("viewBar").hidden=!t;if(t)$("viewTime").textContent=fmt(t);compute()}
