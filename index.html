@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chromatic Engine III</title>
+<title>Chromatic Engine IV</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8,7 +8,7 @@
 /* Layout: one live dial (Sun + Moon on the fixed 26-letter wheel), two letter readouts, location line, builder's notes below. Solarpunk: sun-gold on garden green. */
 :root{
   --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
-  --sun:#b9810f; --sunglow:#f3c74f; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
+  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
   --sky1:#f2fbff; --sky2:#b3e0f2; --sky3:#5aa9cc; --halo:#fff3c2; --aura:#9fe6ff;
   --far:#8cc4dc; --mid:#4f93b4; --near:#1d5b78; --green:#3a9468; --green2:#86d1a2; --fol:#1f6a55;
   --win:#fff1b8; --glowc:#ffe9a0; --ray:#fff8d8;
@@ -18,13 +18,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}
@@ -69,6 +69,14 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
 .card .L{font-family:var(--display);font-size:clamp(64px,22vw,96px);line-height:1;margin:6px 0 4px}
 .card.sun .L{color:var(--sun);text-shadow:0 0 18px color-mix(in srgb,var(--sunglow) 45%,transparent)}
 .card.moon .L{color:var(--moon)}
+body[data-form="mercury"] .card.sun .L{color:var(--merc);text-shadow:0 0 18px color-mix(in srgb,var(--mercglow) 55%,transparent)}
+body[data-form="venus"] .card.sun .L{color:var(--ven);text-shadow:0 0 18px color-mix(in srgb,var(--venglow) 55%,transparent)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.forms button{border:0;border-radius:999px;padding:8px 10px;font-size:13.5px;color:var(--muted)}
+.forms button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 0 16px color-mix(in srgb,var(--glowc) 45%,transparent),inset 0 0 0 1px var(--line)}
+.forms .sym{font-size:15px;margin-right:4px}
+#tabSun .sym{color:var(--sun)} #tabMerc .sym{color:var(--merc)} #tabVen .sym{color:var(--ven)}
+@media (max-width:420px){.forms{border-radius:16px}.forms button{border-radius:12px;font-size:12.5px;padding:7px 4px;line-height:1.25}.forms .sym{display:block;margin:0 0 1px}}
 .card.mid{grid-column:1/-1}
 .card.mid .L{color:var(--leaf);font-size:clamp(52px,16vw,72px);text-shadow:0 0 16px color-mix(in srgb,var(--glowc) 45%,transparent)}
 .card .deg{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
@@ -155,6 +163,11 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
     <div class="brand">Chromatic <span>Engine</span></div>
     <div class="clock" id="clock"></div>
   </header>
+  <div class="forms" role="tablist" aria-label="Engine form">
+    <button type="button" role="tab" id="tabSun" data-form="sun" aria-selected="true"><span class="sym">☉</span>Sun &amp; Moon</button>
+    <button type="button" role="tab" id="tabMerc" data-form="mercury" aria-selected="false"><span class="sym">☿</span>Mercury &amp; Moon</button>
+    <button type="button" role="tab" id="tabVen" data-form="venus" aria-selected="false"><span class="sym">♀</span>Venus &amp; Moon</button>
+  </div>
   <div class="viewing" id="viewBar" hidden><span>Showing the sky at <b id="viewTime"></b></span><button type="button" id="liveBtn" class="primary">Back to live</button></div>
 
   <div class="tones"><button type="button" id="toneBtn" aria-pressed="false">▶ Play sky tones</button><span id="toneInfo"></span><label class="vol">Volume<input type="range" id="toneVol" min="0" max="100" value="50"></label></div>
@@ -162,24 +175,24 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <svg class="dial" id="dial" viewBox="-24 -24 368 368" role="img" aria-label="The 26-letter wheel with the Sun and Moon positions"></svg>
 
   <section class="read" aria-live="polite">
-    <div class="card sun"><div class="k">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div></div>
+    <div class="card sun"><div class="k" id="sunK">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div></div>
     <div class="card moon"><div class="k">Moon</div><div class="L" id="moonL">–</div><div class="deg" id="moonD"></div><div class="sub" id="moonS"></div><div class="edge" id="moonE"></div></div>
     <div class="card mid"><div class="k">◆ Midpoint</div><div class="L" id="midL">–</div><div class="deg" id="midD"></div><div class="sub" id="midS"></div><div class="edge" id="midE"></div></div>
   </section>
 
-  <div class="loc"><span>Sun and Moon letters for <b id="placeName"></b> · <span id="coords" style="font-family:var(--mono);font-size:12.5px"></span></span><button id="editLoc" type="button">Change location</button></div>
+  <div class="loc"><span><span id="locWhat">Sun and Moon</span> letters for <b id="placeName"></b> · <span id="coords" style="font-family:var(--mono);font-size:12.5px"></span></span><button id="editLoc" type="button">Change location</button></div>
   <form class="locform" id="locForm" hidden>
     <label class="full">Place name<input id="fPlace" autocomplete="off"></label>
     <label>Latitude<input id="fLat" inputmode="decimal" placeholder="37.56"></label>
     <label>Longitude<input id="fLon" inputmode="decimal" placeholder="-77.45"></label>
     <div class="full note">Use decimal degrees. North and east are positive; south and west are negative.</div>
-    <div class="full row"><span class="err" id="locErr"></span><button type="button" id="cancelLoc">Cancel</button><button type="submit" class="primary">Save location</button></div>
+    <div class="full row"><span class="err" id="locErr"></span><button type="button" id="geoLoc">📍 Use my current location</button><button type="button" id="cancelLoc">Cancel</button><button type="submit" class="primary">Save location</button></div>
   </form>
 
   <section class="finder" aria-labelledby="fh">
     <h2 id="fh">Find a Time</h2>
     <form id="findForm" class="locform">
-      <label>Body<select id="fBody"><option value="moon">Moon</option><option value="sun">Sun</option></select></label>
+      <label>Body<select id="fBody"><option value="moon">Moon</option><option value="sun">Sun</option><option value="mercury">Mercury</option><option value="venus">Venus</option></select></label>
       <label>Find by<select id="fMode"><option value="letter">Letter</option><option value="deg">Degree</option></select></label>
       <label id="fLetterWrap">Letter<select id="fLetter"></select></label>
       <label id="fDegWrap" hidden>Degree (0–359.9)<input id="fDeg" inputmode="decimal" placeholder="248.5"></label>
@@ -198,7 +211,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_4 · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_6 · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -513,6 +526,12 @@ mk("path",{d:"M146.1 168 Q160 164.5 173.9 168",...gl,opacity:.8});
 function marker(cls,color,draw){const g=mk("g",{class:"marker "+cls,style:"transform-origin:160px 160px"});mk("line",{x1:160,y1:142,x2:160,y2:66,stroke:color,"stroke-width":1.4,"stroke-dasharray":"2 3"},g);draw(g);return g}
 const sunM=marker("sunm","var(--sun)",g=>{for(let k=0;k<12;k++){const a=k*30*Math.PI/180;mk("line",{x1:160+11*Math.sin(a),y1:56-11*Math.cos(a),x2:160+15*Math.sin(a),y2:56-15*Math.cos(a),stroke:"var(--sun)","stroke-width":1.4,"stroke-linecap":"round"},g)}mk("circle",{cx:160,cy:56,r:8,fill:"var(--sunglow)",stroke:"var(--sun)","stroke-width":1.2},g)});
 const moonM=marker("moonm","var(--moon)",g=>{mk("circle",{cx:160,cy:56,r:8.5,fill:"var(--moon)"},g);mk("circle",{cx:164,cy:53,r:7.6,fill:"var(--panel)"},g)});
+const mercM=marker("mercm","var(--merc)",g=>{mk("circle",{cx:160,cy:56,r:10,fill:"var(--mercglow)",opacity:.45},g);mk("circle",{cx:160,cy:56,r:5.2,fill:"none",stroke:"var(--merc)","stroke-width":1.8},g);mk("path",{d:"M155.5 46.5 Q160 51.5 164.5 46.5",fill:"none",stroke:"var(--merc)","stroke-width":1.6,"stroke-linecap":"round"},g);mk("path",{d:"M160 61.2 V67.5 M157 64.6 H163",stroke:"var(--merc)","stroke-width":1.6,"stroke-linecap":"round"},g)});
+const venM=marker("venm","var(--ven)",g=>{mk("circle",{cx:160,cy:56,r:10.5,fill:"var(--venglow)",opacity:.5},g);mk("circle",{cx:160,cy:53,r:5.4,fill:"none",stroke:"var(--ven)","stroke-width":1.8},g);mk("path",{d:"M160 58.4 V67 M156.6 63.2 H163.4",stroke:"var(--ven)","stroke-width":1.7,"stroke-linecap":"round"},g)});
+// Engine forms: the Moon paired with the Sun or with Mercury
+const FORMS={sun:{name:"Sun",body:"Sun",color:"var(--sun)",marker:sunM},mercury:{name:"Mercury",body:"Mercury",color:"var(--merc)",marker:mercM},venus:{name:"Venus",body:"Venus",color:"var(--ven)",marker:venM}};
+let form="sun";
+try{const h=location.hash.slice(1),f=localStorage.getItem("ce-form");if(FORMS[h])form=h;else if(FORMS[f])form=f}catch(_){}
 // midpoint marker: small diamond sitting on the degree ring, halfway between Sun and Moon
 const midM=mk("g",{class:"marker midm",style:"transform-origin:160px 160px"});
 const midTip=mk("title",{},midM);
@@ -527,7 +546,8 @@ function compute(){
   const meq=Astronomy.Equator(Astronomy.Body.Moon,now,obs,true,true);
   const mhor=Astronomy.Horizon(now,obs,meq.ra,meq.dec,"normal");
   const moonDeg=norm(mhor.azimuth);                   // the Moon's actual compass bearing from true north
-  const eq=Astronomy.Equator(Astronomy.Body.Sun,now,obs,true,true);
+  const P=FORMS[form];
+  const eq=Astronomy.Equator(Astronomy.Body[P.body],now,obs,true,true);
   const hor=Astronomy.Horizon(now,obs,eq.ra,eq.dec,"normal");
   const sunDeg=norm(hor.azimuth);                     // compass bearing from true north
   const sL=letterOf(sunDeg),mL=letterOf(moonDeg);
@@ -536,13 +556,13 @@ function compute(){
   $("sunS").textContent=hor.altitude>0?`Above the horizon · ${hor.altitude.toFixed(0)}° up`:`Below the horizon · ${hor.altitude.toFixed(0)}°`;
   $("moonS").textContent=PHASES[Math.floor(norm(phase+22.5)/45)%8]+" · "+(mhor.altitude>0?`${mhor.altitude.toFixed(0)}° up`:"below the horizon");
   $("sunE").textContent=edgeNote(sunDeg);$("moonE").textContent=edgeNote(moonDeg);
-  letterEls.forEach((t,i)=>{const on=LET[i]===sL||LET[i]===mL;t.setAttribute("fill",LET[i]===sL?"var(--sun)":LET[i]===mL?"var(--moon)":"var(--muted)");t.setAttribute("font-size",on?19:15)});
-  lastSun=rot(sunM,sunDeg,lastSun);lastMoon=rot(moonM,moonDeg,lastMoon);
+  letterEls.forEach((t,i)=>{const on=LET[i]===sL||LET[i]===mL;t.setAttribute("fill",LET[i]===sL?P.color:LET[i]===mL?"var(--moon)":"var(--muted)");t.setAttribute("font-size",on?19:15)});
+  lastSun=rot(P.marker,sunDeg,lastSun);lastMoon=rot(moonM,moonDeg,lastMoon);
   let gap=norm(moonDeg-sunDeg);if(gap>180)gap-=360;
   const midDeg=norm(sunDeg+gap/2);
-  midTip.textContent=`Sun–Moon midpoint: ${midDeg.toFixed(1)}° (${letterOf(midDeg)})`;
+  midTip.textContent=`${P.name}–Moon midpoint: ${midDeg.toFixed(1)}° (${letterOf(midDeg)})`;
   $("midL").textContent=letterOf(midDeg);$("midD").textContent=midDeg.toFixed(1)+"°";
-  $("midS").textContent=`Halfway between Sun and Moon · ${Math.abs(gap).toFixed(1)}° apart`;
+  $("midS").textContent=`Halfway between ${P.name} and Moon · ${Math.abs(gap).toFixed(1)}° apart`;
   $("midE").textContent=edgeNote(midDeg);
   lastMid=rot(midM,midDeg,lastMid);
   skyNow={s:LET.indexOf(sL),m:LET.indexOf(mL),mid:Math.floor(midDeg/W)%26};
@@ -563,10 +583,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 // ---- Find a Time ----
 const sd=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
-function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(body==="moon"?Astronomy.Body.Moon:Astronomy.Body.Sun,t,o,true,true);
+function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body[{moon:"Moon",sun:"Sun",mercury:"Mercury",venus:"Venus"}[body]],t,o,true,true);
   return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal")}
 function bodyDeg(body,t){return norm(bodyHor(body,t).azimuth)}
-const SPAN={moon:{days:7,step:5},sun:{days:7,step:5}};
+const SPAN={moon:{days:7,step:5},sun:{days:7,step:5},mercury:{days:7,step:5},venus:{days:7,step:5}};
+const BNAME={moon:"Moon",sun:"Sun",mercury:"Mercury",venus:"Venus"};
 function crossings(body,target,from,max){
   const {days,step}=SPAN[body],st=step*6e4,end=from.getTime()+days*864e5,out=[];
   let t0=from.getTime(),d0=sd(bodyDeg(body,new Date(t0)),target);
@@ -594,16 +615,16 @@ const pad=n=>String(n).padStart(2,"0");
 function nowLocal(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 LET.forEach(l=>{const o=document.createElement("option");o.value=o.textContent=l;$("fLetter").appendChild(o)});
 $("fFrom").value=nowLocal();
-function fHint(){const nm=$("fBody").value==="sun"?"Sun":"Moon";
+function fHint(){const nm=BNAME[$("fBody").value];
   $("fHint").textContent=`${nm} times are for ${loc.place}, and the search covers the next 7 days. Change location above to search somewhere else.`+" Times are shown in your device's time zone."}
 function fMode(){const deg=$("fMode").value==="deg";$("fDegWrap").hidden=!deg;$("fLetterWrap").hidden=deg}
 $("fBody").onchange=fHint;$("fMode").onchange=fMode;$("fNow").onclick=()=>{$("fFrom").value=nowLocal()};
 $("editLoc").addEventListener("click",()=>setTimeout(fHint,0));$("locForm").addEventListener("submit",()=>setTimeout(fHint,0));
 fHint();fMode();
-const altNote=(body,t)=>{const a=bodyHor(body,t).altitude,nm=body==="sun"?"Sun":"Moon";return a>0?`${nm} above the horizon (${a.toFixed(0)}° up)`:`${nm} below the horizon (${a.toFixed(0)}°)`};
+const altNote=(body,t)=>{const a=bodyHor(body,t).altitude,nm=BNAME[body];return a>0?`${nm} above the horizon (${a.toFixed(0)}° up)`:`${nm} below the horizon (${a.toFixed(0)}°)`};
 $("findForm").onsubmit=e=>{e.preventDefault();$("fErr").textContent="";
   if(!window.Astronomy){$("fErr").textContent="The sky calculator didn't load. Reopen the page and try again.";return}
-  const body=$("fBody").value,mode=$("fMode").value,name=body==="sun"?"Sun":"Moon";
+  const body=$("fBody").value,mode=$("fMode").value,name=BNAME[body];
   const from=$("fFrom").value?new Date($("fFrom").value):new Date();
   if(isNaN(from)){$("fErr").textContent="Pick a valid starting date and time.";return}
   let deg;if(mode==="deg"){deg=parseFloat($("fDeg").value);if(!(deg>=0&&deg<360)){$("fErr").textContent="Enter a degree from 0 to 359.9.";return}}
@@ -611,16 +632,33 @@ $("findForm").onsubmit=e=>{e.preventDefault();$("fErr").textContent="";
   setTimeout(()=>{let html="";
     if(mode==="deg"){
       const hits=crossings(body,deg,from,7);
-      html=`<h3>${name} at ${deg.toFixed(1)}° (letter ${letterOf(deg)})</h3>`+(hits.length?`<ul class="res">${hits.map(t=>`<li><b>${fmt(t)}</b><span>${altNote(body,t)}</span><button type="button" data-at="${+t}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't reach ${deg.toFixed(1)}° in the search window from this location.</p>`);
+      html=`<h3>${name} at ${deg.toFixed(1)}° (letter ${letterOf(deg)})</h3>`+(hits.length?`<ul class="res">${hits.map(t=>`<li><b>${fmt(t)}</b><span>${altNote(body,t)}</span><button type="button" data-at="${+t}" data-form="${body}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't reach ${deg.toFixed(1)}° in the search window from this location.</p>`);
     }else{
       const L=$("fLetter").value,vis=letterVisits(body,L,from,7);
-      html=`<h3>${name} in letter ${L} (${(LET.indexOf(L)*W).toFixed(1)}°–${((LET.indexOf(L)+1)*W).toFixed(1)}°)</h3>`+(vis.length?`<ul class="res">${vis.map(v=>`<li><b>${v.now?"Already in "+L+" at your start time":"Enters "+fmt(v.start)}</b><span>${v.open?"Still in "+L+" at the end of the search window":"Leaves "+fmt(v.end)+" · "+dur(v.end-v.start)+" in "+L}</span><button type="button" data-at="${+v.start+(v.now?0:30000)}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't pass through ${L} in the search window from this location.</p>`);
+      html=`<h3>${name} in letter ${L} (${(LET.indexOf(L)*W).toFixed(1)}°–${((LET.indexOf(L)+1)*W).toFixed(1)}°)</h3>`+(vis.length?`<ul class="res">${vis.map(v=>`<li><b>${v.now?"Already in "+L+" at your start time":"Enters "+fmt(v.start)}</b><span>${v.open?"Still in "+L+" at the end of the search window":"Leaves "+fmt(v.end)+" · "+dur(v.end-v.start)+" in "+L}</span><button type="button" data-at="${+v.start+(v.now?0:30000)}" data-form="${body}">Show on dial</button></li>`).join("")}</ul>`:`<p>The ${name} doesn't pass through ${L} in the search window from this location.</p>`);
     }
     $("fOut").innerHTML=`<article class="post">${html}</article>`},20)};
 function showAt(t){viewAt=t;$("viewBar").hidden=!t;if(t)$("viewTime").textContent=fmt(t);compute()}
-$("fOut").onclick=e=>{const b=e.target.closest("[data-at]");if(!b)return;showAt(new Date(+b.dataset.at));
+$("fOut").onclick=e=>{const b=e.target.closest("[data-at]");if(!b)return;if(FORMS[b.dataset.form])setForm(b.dataset.form);showAt(new Date(+b.dataset.at));
   $("viewBar").scrollIntoView({behavior:"smooth",block:"start"})};
 $("liveBtn").onclick=()=>showAt(null);
+function setForm(f){if(!FORMS[f])return;form=f;document.body.dataset.form=f;
+  for(const k in FORMS)FORMS[k].marker.style.display=k===f?"":"none";
+  const P=FORMS[f];$("sunK").textContent=P.name;$("locWhat").textContent=P.name+" and Moon";
+  $("dial").setAttribute("aria-label",`The 26-letter wheel with the ${P.name} and Moon positions`);
+  document.querySelectorAll(".forms [role=tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.form===f?"true":"false"));
+  if($("fBody").value!=="moon")$("fBody").value=f;fHint();
+  try{localStorage.setItem("ce-form",f);history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+f)}catch(_){}
+  lastSun=null;if(window.Astronomy)compute();if(window.ceToneInfo)window.ceToneInfo()}
+document.querySelectorAll(".forms [role=tab]").forEach(t=>t.onclick=()=>setForm(t.dataset.form));
+setForm(form);
+$("geoLoc").onclick=()=>{const er=$("locErr");
+  if(!navigator.geolocation){er.textContent="This browser can't share its location. Enter latitude and longitude instead.";return}
+  er.textContent="Finding your location…";
+  navigator.geolocation.getCurrentPosition(p=>{$("fLat").value=p.coords.latitude.toFixed(4);$("fLon").value=p.coords.longitude.toFixed(4);
+    if(!$("fPlace").value.trim())$("fPlace").value="My location";er.textContent="Found it. Press Save location to use it."},
+   e=>{er.textContent=e.code===1?"Location access was blocked. Allow it in your browser, or enter latitude and longitude instead.":"Couldn't get your location. Enter latitude and longitude instead."},
+   {enableHighAccuracy:false,timeout:15000,maximumAge:600000})};
 // ---- Sky Tones: soft ambient music that follows the dial ----
 // Sun letter sets the key and the low drone; Moon letter sets where the chimes wander; the midpoint adds a middle tone.
 (function(){
@@ -655,7 +693,7 @@ function bell(t,f,amp){[[1,1],[2.76,.18],[5.4,.05]].forEach(([p,a])=>{
 function chime(t){const base=rootHz()*2,center=Math.round(skyNow.m*9/25);
   const pick=()=>{const d=Math.max(0,Math.min(12,center+Math.floor(Math.random()*5)-2));return base*Math.pow(2,(Math.floor(d/5)*12+PENT[d%5])/12)};
   bell(t,pick(),.07);if(Math.random()<.25)bell(t+.4+Math.random()*.4,pick(),.05)}
-function info(){$("toneInfo").textContent=`Key of ${NAMES[semiOf(skyNow.s)]} · Sun ${LET[skyNow.s]} · Moon ${LET[skyNow.m]} · ◆ ${LET[skyNow.mid]}`}
+function info(){$("toneInfo").textContent=`Key of ${NAMES[semiOf(skyNow.s)]} · ${FORMS[form].name} ${LET[skyNow.s]} · Moon ${LET[skyNow.m]} · ◆ ${LET[skyNow.mid]}`}
 function tick(){if(!on)return;const k=`${skyNow.s}-${skyNow.mid}`;if(k!==key){key=k;retune(true)}info();
   while(next<ctx.currentTime+2){if(next<ctx.currentTime)next=ctx.currentTime+.1;chime(next);next+=2.5+Math.random()*4.5}}
 function start(){if(!ctx){build();retune(false);key=`${skyNow.s}-${skyNow.mid}`}
@@ -669,7 +707,7 @@ function stop(){on=false;clearInterval(timer);if(ctx){master.gain.setTargetAtTim
 $("toneBtn").onclick=()=>on?stop():start();
 $("toneVol").oninput=e=>{vol=e.target.value/100;try{localStorage.setItem("ce-tones-vol",vol)}catch(_){}
   if(on&&ctx)master.gain.setTargetAtTime(vol,ctx.currentTime,.2)};
-info();addEventListener("DOMContentLoaded",()=>setTimeout(info,0));setInterval(()=>{if(!on)info()},5000);
+window.ceToneInfo=info;info();addEventListener("DOMContentLoaded",()=>setTimeout(info,0));setInterval(()=>{if(!on)info()},5000);
 // If tones were playing last visit, start them with the first tap or key press (browsers need one).
 try{if(localStorage.getItem("ce-tones")==="on"){const go=e=>{if(e.target.closest&&e.target.closest("#toneBtn"))return;if(!on)start();
   removeEventListener("pointerdown",go);removeEventListener("keydown",go)};addEventListener("pointerdown",go);addEventListener("keydown",go)}}catch(_){}
