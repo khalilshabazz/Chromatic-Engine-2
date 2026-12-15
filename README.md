@@ -1,12 +1,11 @@
-# Chromatic Engine IV
+# Chromatic Engine V
 
-A live dial on a 26-letter wheel with three engine forms, chosen with the tabs at the top:
+A live dial on a 26-letter wheel with two engine forms, chosen with the tabs at the top:
 
 - **Sun & Moon:** the Sun and the Moon.
-- **Mercury & Sun:** Mercury and the Sun, both placed by their compass bearings.
-- **Venus & Sun:** Venus and the Sun, both placed by their compass bearings.
+- **Mercury & Venus:** Mercury and Venus, both placed by their compass bearings.
 
-The page remembers the last form used. Add `#mercury` or `#venus` to the end of the link to open straight to that form.
+The page remembers the last form used. Add `#mercven` to the end of the link to open straight to the Mercury & Venus form.
 
 - **Sun letter:** the Sun's compass bearing (azimuth) at your chosen location, measured clockwise from true north.
 - **Moon letter:** the Moon's actual compass bearing (azimuth) at your chosen location, measured the same way as the Sun. The Moon card still names the phase.
@@ -25,7 +24,7 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_7. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_8. Created by Khalil Shabazz, assembled by Claude.
 
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
