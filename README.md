@@ -3,8 +3,8 @@
 A live dial on a 26-letter wheel with three engine forms, chosen with the tabs at the top:
 
 - **Sun & Moon:** the Sun and the Moon.
-- **Mercury & Moon:** Mercury in place of the Sun. Mercury is placed by its compass bearing, the same way as the Sun and Moon.
-- **Venus & Moon:** Venus in place of the Sun, placed by its compass bearing too.
+- **Mercury & Sun:** Mercury and the Sun, both placed by their compass bearings.
+- **Venus & Sun:** Venus and the Sun, both placed by their compass bearings.
 
 The page remembers the last form used. Add `#mercury` or `#venus` to the end of the link to open straight to that form.
 
@@ -25,7 +25,7 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_6. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_7. Created by Khalil Shabazz, assembled by Claude.
 
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
