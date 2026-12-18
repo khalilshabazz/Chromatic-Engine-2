@@ -1,18 +1,22 @@
-# Chromatic Engine V
+# Chromatic Engine · Triad Explorer
 
-A live dial on a 26-letter wheel with two engine forms, chosen with the tabs at the top:
+A live dial on a 26-letter wheel. Every pair of bodies shown on the dial forms a triad with Polaris, which sits above 0° as the third point.
+
+The tabs at the top choose the engine form:
 
 - **Sun & Moon:** the Sun and the Moon.
-- **Mercury & Venus:** Mercury and Venus, both placed by their compass bearings.
+- **Mercury & Venus:** Mercury and Venus.
+- **Triad Explorer:** choose any two of the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto.
 
-The page remembers the last form used. Add `#mercven` to the end of the link to open straight to the Mercury & Venus form.
+Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. The page remembers the last tab used. To open a specific pair directly, add it to the end of the link, for example `#explore-mars-saturn`, or `#mercven` for Mercury & Venus.
 
-- **Sun letter:** the Sun's compass bearing (azimuth) at your chosen location, measured clockwise from true north.
-- **Moon letter:** the Moon's actual compass bearing (azimuth) at your chosen location, measured the same way as the Sun. The Moon card still names the phase.
+## Features
+
+- **Letters and cards:** each body's letter, exact degree and height above or below the horizon. In Sun & Moon, the Moon card also names the phase.
+- **Midpoint:** a green diamond on the degree ring, halfway between the two bodies along the shorter way around, with its own card.
 - **Location:** enter latitude and longitude, or press "Use my current location" to fill them in from your device.
-- **Midpoint:** a green diamond on the degree ring, halfway between the Sun and the Moon along the shorter way around.
-- **Sky Tones:** soft ambient music made from the dial. The Sun's letter sets the key and the low drone, the Moon's letter sets where the bell chimes play, and the midpoint adds a middle tone. Press "Play sky tones" to start it, since browsers need a click before a page can play sound.
-- **Find a Time:** finds when the Sun or Moon will reach a chosen letter or degree, with a "Show on dial" button for each result.
+- **Find a Time:** finds when any of the ten bodies will reach a chosen letter or degree, with a "Show on dial" button for each result.
+- **Sky Tones:** soft ambient music made from the dial. The first body's letter sets the key, the second body's letter sets where the bell chimes play, and the midpoint adds a middle tone. Press "Play sky tones" to start it, since browsers need a click before a page can play sound.
 
 ## Running it
 
@@ -24,7 +28,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_8. Created by Khalil Shabazz, assembled by Claude.
-
+Build number 0_9. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.

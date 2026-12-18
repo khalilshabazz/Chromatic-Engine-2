@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chromatic Engine V</title>
+<title>Chromatic Engine · Triad Explorer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8,7 +8,7 @@
 /* Layout: one live dial (Sun + Moon on the fixed 26-letter wheel), two letter readouts, location line, builder's notes below. Solarpunk: sun-gold on garden green. */
 :root{
   --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
-  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
+  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
   --sky1:#f2fbff; --sky2:#b3e0f2; --sky3:#5aa9cc; --halo:#fff3c2; --aura:#9fe6ff;
   --far:#8cc4dc; --mid:#4f93b4; --near:#1d5b78; --green:#3a9468; --green2:#86d1a2; --fol:#1f6a55;
   --win:#fff1b8; --glowc:#ffe9a0; --ray:#fff8d8;
@@ -18,13 +18,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}
@@ -69,12 +69,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
 .card .L{font-family:var(--display);font-size:clamp(64px,22vw,96px);line-height:1;margin:6px 0 4px}
 .card.sun .L{color:var(--sun);text-shadow:0 0 18px color-mix(in srgb,var(--sunglow) 45%,transparent)}
 .card.moon .L{color:var(--moon)}
-body[data-form="mercury"] .card.sun .L{color:var(--merc);text-shadow:0 0 18px color-mix(in srgb,var(--mercglow) 55%,transparent)}
-body[data-form="mercury"] .card.moon .L,body[data-form="venus"] .card.moon .L{color:var(--sun);text-shadow:0 0 18px color-mix(in srgb,var(--sunglow) 45%,transparent)}
-body[data-form="mercven"] .card.sun .L{color:var(--merc);text-shadow:0 0 18px color-mix(in srgb,var(--mercglow) 55%,transparent)}
-body[data-form="mercven"] .card.moon .L{color:var(--ven);text-shadow:0 0 18px color-mix(in srgb,var(--venglow) 55%,transparent)}
-body[data-form="venus"] .card.sun .L{color:var(--ven);text-shadow:0 0 18px color-mix(in srgb,var(--venglow) 55%,transparent)}
-.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--panel) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .forms button{border:0;border-radius:999px;padding:8px 10px;font-size:13.5px;color:var(--muted)}
 .forms button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 0 16px color-mix(in srgb,var(--glowc) 45%,transparent),inset 0 0 0 1px var(--line)}
 .forms .sym{font-size:15px;margin-right:4px}
@@ -124,6 +119,10 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04e
 .dial{overflow:visible}
 @media (prefers-reduced-motion:no-preference){.polaris{animation:twinkle 4s ease-in-out infinite alternate}}
 @keyframes twinkle{from{opacity:.75}to{opacity:1}}
+.explore{display:flex;align-items:flex-end;justify-content:center;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--panel) 60%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.explore label{min-width:120px}
+.explore .plus{font-size:13px;color:var(--muted);padding-bottom:8px}
+.polaris-mark{color:var(--sun);text-shadow:0 0 8px var(--glowc)}
 .empty{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:14px;padding:14px 16px}
 @media (prefers-reduced-motion:no-preference){.marker{transition:transform .9s ease}}
 </style>
@@ -169,6 +168,13 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <div class="forms" role="tablist" aria-label="Engine form">
     <button type="button" role="tab" id="tabSun" data-form="sun" aria-selected="true"><span class="sym">☉</span>Sun &amp; Moon</button>
     <button type="button" role="tab" id="tabMV" data-form="mercven" aria-selected="false"><span class="sym"><span style="color:var(--merc)">☿</span><span style="color:var(--ven)">♀</span></span>Mercury &amp; Venus</button>
+    <button type="button" role="tab" id="tabEx" data-form="explore" aria-selected="false"><span class="sym" style="color:var(--leaf)">✦</span>Triad Explorer</button>
+  </div>
+  <div class="explore" id="explorePick" hidden>
+    <label>First body<select id="ex1"></select></label>
+    <span class="plus">＋</span>
+    <label>Second body<select id="ex2"></select></label>
+    <span class="plus">＋ <b class="polaris-mark">✦</b> Polaris</span>
   </div>
   <div class="viewing" id="viewBar" hidden><span>Showing the sky at <b id="viewTime"></b></span><button type="button" id="liveBtn" class="primary">Back to live</button></div>
 
@@ -194,7 +200,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <section class="finder" aria-labelledby="fh">
     <h2 id="fh">Find a Time</h2>
     <form id="findForm" class="locform">
-      <label>Body<select id="fBody"><option value="moon">Moon</option><option value="sun">Sun</option><option value="mercury">Mercury</option><option value="venus">Venus</option></select></label>
+      <label>Body<select id="fBody"></select></label>
       <label>Find by<select id="fMode"><option value="letter">Letter</option><option value="deg">Degree</option></select></label>
       <label id="fLetterWrap">Letter<select id="fLetter"></select></label>
       <label id="fDegWrap" hidden>Degree (0–359.9)<input id="fDeg" inputmode="decimal" placeholder="248.5"></label>
@@ -213,7 +219,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_8 · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_9 · Triad Explorer · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -526,17 +532,34 @@ mk("path",{d:"M146.1 152 Q160 155.5 173.9 152",...gl,opacity:.8});
 mk("path",{d:"M146.1 168 Q160 164.5 173.9 168",...gl,opacity:.8});
 // markers: lines from earth + bodies, rotated as groups
 function marker(cls,color,draw){const g=mk("g",{class:"marker "+cls,style:"transform-origin:160px 160px"});mk("line",{x1:160,y1:142,x2:160,y2:66,stroke:color,"stroke-width":1.4,"stroke-dasharray":"2 3"},g);draw(g);return g}
-const sunM=marker("sunm","var(--sun)",g=>{for(let k=0;k<12;k++){const a=k*30*Math.PI/180;mk("line",{x1:160+11*Math.sin(a),y1:56-11*Math.cos(a),x2:160+15*Math.sin(a),y2:56-15*Math.cos(a),stroke:"var(--sun)","stroke-width":1.4,"stroke-linecap":"round"},g)}mk("circle",{cx:160,cy:56,r:8,fill:"var(--sunglow)",stroke:"var(--sun)","stroke-width":1.2},g)});
-const sunM2=marker("sunm2","var(--sun)",g=>{for(let k=0;k<12;k++){const a=k*30*Math.PI/180;mk("line",{x1:160+11*Math.sin(a),y1:56-11*Math.cos(a),x2:160+15*Math.sin(a),y2:56-15*Math.cos(a),stroke:"var(--sun)","stroke-width":1.4,"stroke-linecap":"round"},g)}mk("circle",{cx:160,cy:56,r:8,fill:"var(--sunglow)",stroke:"var(--sun)","stroke-width":1.2},g)});
-const moonM=marker("moonm","var(--moon)",g=>{mk("circle",{cx:160,cy:56,r:8.5,fill:"var(--moon)"},g);mk("circle",{cx:164,cy:53,r:7.6,fill:"var(--panel)"},g)});
-const mercM=marker("mercm","var(--merc)",g=>{mk("circle",{cx:160,cy:56,r:10,fill:"var(--mercglow)",opacity:.45},g);mk("circle",{cx:160,cy:56,r:5.2,fill:"none",stroke:"var(--merc)","stroke-width":1.8},g);mk("path",{d:"M155.5 46.5 Q160 51.5 164.5 46.5",fill:"none",stroke:"var(--merc)","stroke-width":1.6,"stroke-linecap":"round"},g);mk("path",{d:"M160 61.2 V67.5 M157 64.6 H163",stroke:"var(--merc)","stroke-width":1.6,"stroke-linecap":"round"},g)});
-const venM=marker("venm","var(--ven)",g=>{mk("circle",{cx:160,cy:56,r:10.5,fill:"var(--venglow)",opacity:.5},g);mk("circle",{cx:160,cy:53,r:5.4,fill:"none",stroke:"var(--ven)","stroke-width":1.8},g);mk("path",{d:"M160 58.4 V67 M156.6 63.2 H163.4",stroke:"var(--ven)","stroke-width":1.7,"stroke-linecap":"round"},g)});
-// Engine forms: Sun & Moon, Mercury & Sun, Venus & Sun (first body, second body)
-const FORMS={sun:{name:"Sun",body:"Sun",color:"var(--sun)",marker:sunM,b2:"moon",name2:"Moon",color2:"var(--moon)",marker2:moonM},
-  mercven:{name:"Mercury",body:"Mercury",color:"var(--merc)",marker:mercM,b2:"venus",name2:"Venus",color2:"var(--ven)",marker2:venM}};
-const formFor=b=>(b==="moon"||b==="sun")?"sun":"mercven";
-let form="sun";const BNAME2={moon:"Moon",sun:"Sun",venus:"Venus"};
-try{const h=location.hash.slice(1),f=localStorage.getItem("ce-form");if(FORMS[h])form=h;else if(FORMS[f])form=f}catch(_){}
+// ---- Bodies: every body the engine can place by compass bearing ----
+const ray=(g,c,gl)=>{for(let k=0;k<12;k++){const a=k*30*Math.PI/180;mk("line",{x1:160+11*Math.sin(a),y1:56-11*Math.cos(a),x2:160+15*Math.sin(a),y2:56-15*Math.cos(a),stroke:c,"stroke-width":1.4,"stroke-linecap":"round"},g)}mk("circle",{cx:160,cy:56,r:8,fill:gl,stroke:c,"stroke-width":1.2},g)};
+const halo=(g,gl,r)=>mk("circle",{cx:160,cy:56,r:r||11,fill:gl,opacity:.5},g);
+const ln=(g,c,d,w)=>mk("path",{d,fill:"none",stroke:c,"stroke-width":w||1.6,"stroke-linecap":"round","stroke-linejoin":"round"},g);
+const BODIES={
+ sun:{name:"Sun",sym:"☉",c:"var(--sun)",gl:"var(--sunglow)",draw:ray},
+ moon:{name:"Moon",sym:"☽",c:"var(--moon)",gl:"var(--moon)",draw:(g,c)=>{mk("circle",{cx:160,cy:56,r:8.5,fill:c},g);mk("circle",{cx:164,cy:53,r:7.6,fill:"var(--panel)"},g)}},
+ mercury:{name:"Mercury",sym:"☿",c:"var(--merc)",gl:"var(--mercglow)",draw:(g,c,gl)=>{halo(g,gl,10);mk("circle",{cx:160,cy:56,r:5.2,fill:"none",stroke:c,"stroke-width":1.8},g);ln(g,c,"M155.5 46.5 Q160 51.5 164.5 46.5");ln(g,c,"M160 61.2 V67.5 M157 64.6 H163")}},
+ venus:{name:"Venus",sym:"♀",c:"var(--ven)",gl:"var(--venglow)",draw:(g,c,gl)=>{halo(g,gl,10.5);mk("circle",{cx:160,cy:53,r:5.4,fill:"none",stroke:c,"stroke-width":1.8},g);ln(g,c,"M160 58.4 V67 M156.6 63.2 H163.4",1.7)}},
+ mars:{name:"Mars",sym:"♂",c:"var(--mars)",gl:"var(--marsglow)",draw:(g,c,gl)=>{halo(g,gl,11);mk("circle",{cx:158.5,cy:57.5,r:5.2,fill:"none",stroke:c,"stroke-width":1.8},g);ln(g,c,"M162.3 53.7 L167 49 M162.6 49 H167 V53.4",1.7)}},
+ jupiter:{name:"Jupiter",sym:"♃",c:"var(--jup)",gl:"var(--jupglow)",draw:(g,c,gl)=>{halo(g,gl,12);mk("circle",{cx:160,cy:56,r:7.5,fill:gl,stroke:c,"stroke-width":1.6},g);ln(g,c,"M153.2 53.2 H166.8 M152.6 57 H167.4 M154 60.4 H166",1.3);mk("ellipse",{cx:163,cy:59.2,rx:1.7,ry:1.1,fill:c},g)}},
+ saturn:{name:"Saturn",sym:"♄",c:"var(--sat)",gl:"var(--satglow)",draw:(g,c,gl)=>{halo(g,gl,12);mk("ellipse",{cx:160,cy:56,rx:12,ry:3.6,fill:"none",stroke:c,"stroke-width":1.5,transform:"rotate(-18 160 56)"},g);mk("circle",{cx:160,cy:56,r:6,fill:gl,stroke:c,"stroke-width":1.6},g);ln(g,c,"M152.6 58.2 Q160 55.2 167.4 53.8",1.5)}},
+ uranus:{name:"Uranus",sym:"♅",c:"var(--ura)",gl:"var(--uraglow)",draw:(g,c,gl)=>{halo(g,gl,11);mk("circle",{cx:160,cy:58,r:5.6,fill:"none",stroke:c,"stroke-width":1.7},g);mk("circle",{cx:160,cy:58,r:1.5,fill:c},g);ln(g,c,"M160 52.4 V45.5 M157.6 47.8 L160 45.5 L162.4 47.8",1.6)}},
+ neptune:{name:"Neptune",sym:"♆",c:"var(--nep)",gl:"var(--nepglow)",draw:(g,c,gl)=>{halo(g,gl,11);ln(g,c,"M154 49 V53 Q154 58.5 160 58.5 Q166 58.5 166 53 V49 M160 47.5 V66 M156.5 62.5 H163.5 M152.8 50.2 L154 48.6 L155.2 50.2 M164.8 50.2 L166 48.6 L167.2 50.2 M158.8 49 L160 47.4 L161.2 49",1.6)}},
+ pluto:{name:"Pluto",sym:"♇",c:"var(--plu)",gl:"var(--pluglow)",draw:(g,c,gl)=>{halo(g,gl,10);ln(g,c,"M154.5 49.5 Q154.5 57 160 57 Q165.5 57 165.5 49.5",1.7);mk("circle",{cx:160,cy:50.5,r:2.6,fill:c},g);ln(g,c,"M160 57 V66 M156.6 62.5 H163.4",1.7)}}};
+const KEYS=Object.keys(BODIES),M1={},M2={};
+KEYS.forEach(k=>{const B=BODIES[k];M2[k]=marker(k+"2",B.c,g=>B.draw(g,B.c,B.gl));});
+KEYS.forEach(k=>{const B=BODIES[k];M1[k]=marker(k+"1",B.c,g=>B.draw(g,B.c,B.gl));});
+// Engine forms: two bodies each, with Polaris as the third point of every triad
+const FORMS={sun:{a:"sun",b:"moon"},mercven:{a:"mercury",b:"venus"},explore:{a:"mars",b:"saturn"}};
+function PF(f){const F=FORMS[f],A=BODIES[F.a],B=BODIES[F.b];
+  return {a:F.a,b:F.b,name:A.name,body:A.name,color:A.c,glow:A.gl,marker:M1[F.a],b2:F.b,name2:B.name,color2:B.c,glow2:B.gl,marker2:M2[F.b]}}
+const formFor=b=>{const F=FORMS[form];if(F.a===b||F.b===b)return form;
+  if(b==="sun"||b==="moon")return "sun";if(b==="mercury"||b==="venus")return "mercven";
+  FORMS.explore.a=b;if(FORMS.explore.b===b)FORMS.explore.b=b==="saturn"?"mars":"saturn";$("ex1").value=FORMS.explore.a;$("ex2").value=FORMS.explore.b;return "explore"};
+let form="explore";
+try{const h=location.hash.slice(1),m=h.match(/^explore-([a-z]+)-([a-z]+)$/);
+  if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2]}else if(FORMS[h])form=h}catch(_){}
 // midpoint marker: small diamond sitting on the degree ring, halfway between Sun and Moon
 const midM=mk("g",{class:"marker midm",style:"transform-origin:160px 160px"});
 const midTip=mk("title",{},midM);
@@ -548,8 +571,8 @@ function compute(){
   const now=viewAt||new Date();
   const phase=Astronomy.MoonPhase(now);            // 0 = New Moon, 180 = Full Moon (used only for the phase name)
   const obs=new Astronomy.Observer(loc.lat,loc.lon,0);
-  const P=FORMS[form];
-  const meq=Astronomy.Equator(Astronomy.Body[BNAME2[P.b2]],now,obs,true,true);
+  const P=PF(form);
+  const meq=Astronomy.Equator(Astronomy.Body[P.name2],now,obs,true,true);
   const mhor=Astronomy.Horizon(now,obs,meq.ra,meq.dec,"normal");
   const moonDeg=norm(mhor.azimuth);                   // second body's actual compass bearing from true north (Moon, or Sun in the planet forms)
   const eq=Astronomy.Equator(Astronomy.Body[P.body],now,obs,true,true);
@@ -588,11 +611,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 // ---- Find a Time ----
 const sd=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
-function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body[{moon:"Moon",sun:"Sun",mercury:"Mercury",venus:"Venus"}[body]],t,o,true,true);
+function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body[BODIES[body].name],t,o,true,true);
   return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal")}
 function bodyDeg(body,t){return norm(bodyHor(body,t).azimuth)}
-const SPAN={moon:{days:7,step:5},sun:{days:7,step:5},mercury:{days:7,step:5},venus:{days:7,step:5}};
-const BNAME={moon:"Moon",sun:"Sun",mercury:"Mercury",venus:"Venus"};
+const SPAN={},BNAME={};KEYS.forEach(k=>{SPAN[k]={days:7,step:5};BNAME[k]=BODIES[k].name;
+  const o=document.createElement("option");o.value=k;o.textContent=BODIES[k].name;$("fBody").appendChild(o)});$("fBody").value="moon";
 function crossings(body,target,from,max){
   const {days,step}=SPAN[body],st=step*6e4,end=from.getTime()+days*864e5,out=[];
   let t0=from.getTime(),d0=sd(bodyDeg(body,new Date(t0)),target);
@@ -648,15 +671,19 @@ $("fOut").onclick=e=>{const b=e.target.closest("[data-at]");if(!b)return;setForm
   $("viewBar").scrollIntoView({behavior:"smooth",block:"start"})};
 $("liveBtn").onclick=()=>showAt(null);
 function setForm(f){if(!FORMS[f])return;form=f;document.body.dataset.form=f;
-  const P=FORMS[f];
-  [sunM,sunM2,moonM,mercM,venM].forEach(m=>m.style.display=(m===P.marker||m===P.marker2)?"":"none");
+  const P=PF(f);
+  KEYS.forEach(k=>{M1[k].style.display=M1[k]===P.marker?"":"none";M2[k].style.display=M2[k]===P.marker2?"":"none"});
+  $("explorePick").hidden=f!=="explore";
+  [["sunL",P.color,P.glow],["moonL",P.color2,P.glow2]].forEach(([id,c,gl])=>{$(id).style.color=c;$(id).style.textShadow=`0 0 18px color-mix(in srgb,${gl} 50%,transparent)`});
   $("sunK").textContent=P.name;$("moonK").textContent=P.name2;$("locWhat").textContent=P.name+" and "+P.name2;
   $("dial").setAttribute("aria-label",`The 26-letter wheel with the ${P.name} and ${P.name2} positions`);
   document.querySelectorAll(".forms [role=tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.form===f?"true":"false"));
-  {const v=$("fBody").value;if(v!==P.body.toLowerCase()&&v!==P.b2)$("fBody").value=P.body.toLowerCase()}fHint();
-  try{localStorage.setItem("ce-form",f);history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+f)}catch(_){}
+  {const v=$("fBody").value;if(v!==P.a&&v!==P.b)$("fBody").value=P.a}fHint();
+  try{history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+(f==="explore"?`explore-${P.a}-${P.b}`:f))}catch(_){}
   lastSun=null;lastMoon=null;if(window.Astronomy)compute();if(window.ceToneInfo)window.ceToneInfo()}
 document.querySelectorAll(".forms [role=tab]").forEach(t=>t.onclick=()=>setForm(t.dataset.form));
+["ex1","ex2"].forEach((id,j)=>{const sel=$(id);KEYS.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=BODIES[k].sym+" "+BODIES[k].name;sel.appendChild(o)});
+  sel.value=j?FORMS.explore.b:FORMS.explore.a;sel.onchange=()=>{FORMS.explore[j?"b":"a"]=sel.value;setForm("explore")}});
 setForm(form);
 $("geoLoc").onclick=()=>{const er=$("locErr");
   if(!navigator.geolocation){er.textContent="This browser can't share its location. Enter latitude and longitude instead.";return}
@@ -699,7 +726,7 @@ function bell(t,f,amp){[[1,1],[2.76,.18],[5.4,.05]].forEach(([p,a])=>{
 function chime(t){const base=rootHz()*2,center=Math.round(skyNow.m*9/25);
   const pick=()=>{const d=Math.max(0,Math.min(12,center+Math.floor(Math.random()*5)-2));return base*Math.pow(2,(Math.floor(d/5)*12+PENT[d%5])/12)};
   bell(t,pick(),.07);if(Math.random()<.25)bell(t+.4+Math.random()*.4,pick(),.05)}
-function info(){$("toneInfo").textContent=`Key of ${NAMES[semiOf(skyNow.s)]} · ${FORMS[form].name} ${LET[skyNow.s]} · ${FORMS[form].name2} ${LET[skyNow.m]} · ◆ ${LET[skyNow.mid]}`}
+function info(){$("toneInfo").textContent=`Key of ${NAMES[semiOf(skyNow.s)]} · ${PF(form).name} ${LET[skyNow.s]} · ${PF(form).name2} ${LET[skyNow.m]} · ◆ ${LET[skyNow.mid]}`}
 function tick(){if(!on)return;const k=`${skyNow.s}-${skyNow.mid}`;if(k!==key){key=k;retune(true)}info();
   while(next<ctx.currentTime+2){if(next<ctx.currentTime)next=ctx.currentTime+.1;chime(next);next+=2.5+Math.random()*4.5}}
 function start(){if(!ctx){build();retune(false);key=`${skyNow.s}-${skyNow.mid}`}
