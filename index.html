@@ -8,7 +8,7 @@
 /* Layout: one live dial (Sun + Moon on the fixed 26-letter wheel), two letter readouts, location line, builder's notes below. Solarpunk: sun-gold on garden green. */
 :root{
   --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
-  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
+  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --stb:#3a68ad; --stbglow:#c3d8fb; --stw:#5b6b7e; --stwglow:#e4ebf3; --sty:#a8740f; --styglow:#f4dc9c; --sto:#b85c17; --stoglow:#f6c79c; --str:#bb3a26; --strglow:#f6b3a5; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
   --sky1:#f2fbff; --sky2:#b3e0f2; --sky3:#5aa9cc; --halo:#fff3c2; --aura:#9fe6ff;
   --far:#8cc4dc; --mid:#4f93b4; --near:#1d5b78; --green:#3a9468; --green2:#86d1a2; --fol:#1f6a55;
   --win:#fff1b8; --glowc:#ffe9a0; --ray:#fff8d8;
@@ -18,13 +18,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}
@@ -219,7 +219,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_9 · Triad Explorer · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_10 · Triad Explorer · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -547,6 +547,21 @@ const BODIES={
  uranus:{name:"Uranus",sym:"♅",c:"var(--ura)",gl:"var(--uraglow)",draw:(g,c,gl)=>{halo(g,gl,11);mk("circle",{cx:160,cy:58,r:5.6,fill:"none",stroke:c,"stroke-width":1.7},g);mk("circle",{cx:160,cy:58,r:1.5,fill:c},g);ln(g,c,"M160 52.4 V45.5 M157.6 47.8 L160 45.5 L162.4 47.8",1.6)}},
  neptune:{name:"Neptune",sym:"♆",c:"var(--nep)",gl:"var(--nepglow)",draw:(g,c,gl)=>{halo(g,gl,11);ln(g,c,"M154 49 V53 Q154 58.5 160 58.5 Q166 58.5 166 53 V49 M160 47.5 V66 M156.5 62.5 H163.5 M152.8 50.2 L154 48.6 L155.2 50.2 M164.8 50.2 L166 48.6 L167.2 50.2 M158.8 49 L160 47.4 L161.2 49",1.6)}},
  pluto:{name:"Pluto",sym:"♇",c:"var(--plu)",gl:"var(--pluglow)",draw:(g,c,gl)=>{halo(g,gl,10);ln(g,c,"M154.5 49.5 Q154.5 57 160 57 Q165.5 57 165.5 49.5",1.7);mk("circle",{cx:160,cy:50.5,r:2.6,fill:c},g);ln(g,c,"M160 57 V66 M156.6 62.5 H163.4",1.7)}}};
+// ---- Fixed stars: J2000 catalog positions (RA in hours, Dec in degrees) ----
+const starShape=(g,c,gl)=>{halo(g,gl,11);mk("path",{d:"M160 46.5 L162.2 53.8 L169.5 56 L162.2 58.2 L160 65.5 L157.8 58.2 L150.5 56 L157.8 53.8 Z",fill:gl,stroke:c,"stroke-width":1.3,"stroke-linejoin":"round"},g);mk("circle",{cx:160,cy:56,r:1.8,fill:c},g)};
+const clusterShape=(g,c,gl)=>{halo(g,gl,12);[[160,52.5,2.3],[155.2,56,1.8],[164.6,55,1.9],[158.4,60.2,1.7],[163.2,60.6,1.5],[156.2,50.6,1.4],[166,50.4,1.3]].forEach(([x,y,r])=>mk("circle",{cx:x,cy:y,r,fill:c},g))};
+const STARS={
+ algol:["Algol",3.136148,40.95564,"stw"],sirius:["Sirius",6.752478,-16.71611,"stb"],arcturus:["Arcturus",14.261020,19.18242,"sto"],
+ vega:["Vega",18.615649,38.78369,"stb"],capella:["Capella",5.278155,45.99799,"sty"],rigel:["Rigel",5.242298,-8.20164,"stb"],
+ betelgeuse:["Betelgeuse",5.919529,7.40706,"str"],aldebaran:["Aldebaran",4.598677,16.50930,"sto"],antares:["Antares",16.490128,-26.43200,"str"],
+ spica:["Spica",13.419883,-11.16133,"stb"],regulus:["Regulus",10.139531,11.96719,"stb"],fomalhaut:["Fomalhaut",22.960847,-29.62225,"stw"],
+ pleiades:["Pleiades",3.791411,24.10514,"stb"]};
+for(const k in STARS){const [name,ra,dec,v]=STARS[k];BODIES[k]={name,sym:k==="pleiades"?"✸":"★",star:true,ra,dec,c:`var(--${v})`,gl:`var(--${v}glow)`,draw:k==="pleiades"?clusterShape:starShape}}
+// Where a body sits in the sky of date: planets from the sky calculator, stars precessed from J2000
+function eqOf(k,t,obs){const B=BODIES[k];if(!B.star)return Astronomy.Equator(Astronomy.Body[B.name],t,obs,true,true);
+  const time=Astronomy.MakeTime(t),r=B.ra*15*Math.PI/180,d=B.dec*Math.PI/180;
+  const v=new Astronomy.Vector(Math.cos(d)*Math.cos(r),Math.cos(d)*Math.sin(r),Math.sin(d),time);
+  return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_EQJ_EQD(time),v))}
 const KEYS=Object.keys(BODIES),M1={},M2={};
 KEYS.forEach(k=>{const B=BODIES[k];M2[k]=marker(k+"2",B.c,g=>B.draw(g,B.c,B.gl));});
 KEYS.forEach(k=>{const B=BODIES[k];M1[k]=marker(k+"1",B.c,g=>B.draw(g,B.c,B.gl));});
@@ -572,10 +587,10 @@ function compute(){
   const phase=Astronomy.MoonPhase(now);            // 0 = New Moon, 180 = Full Moon (used only for the phase name)
   const obs=new Astronomy.Observer(loc.lat,loc.lon,0);
   const P=PF(form);
-  const meq=Astronomy.Equator(Astronomy.Body[P.name2],now,obs,true,true);
+  const meq=eqOf(P.b,now,obs);
   const mhor=Astronomy.Horizon(now,obs,meq.ra,meq.dec,"normal");
   const moonDeg=norm(mhor.azimuth);                   // second body's actual compass bearing from true north (Moon, or Sun in the planet forms)
-  const eq=Astronomy.Equator(Astronomy.Body[P.body],now,obs,true,true);
+  const eq=eqOf(P.a,now,obs);
   const hor=Astronomy.Horizon(now,obs,eq.ra,eq.dec,"normal");
   const sunDeg=norm(hor.azimuth);                     // compass bearing from true north
   const sL=letterOf(sunDeg),mL=letterOf(moonDeg);
@@ -611,11 +626,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 // ---- Find a Time ----
 const sd=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
-function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=Astronomy.Equator(Astronomy.Body[BODIES[body].name],t,o,true,true);
+function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=eqOf(body,t,o);
   return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal")}
 function bodyDeg(body,t){return norm(bodyHor(body,t).azimuth)}
-const SPAN={},BNAME={};KEYS.forEach(k=>{SPAN[k]={days:7,step:5};BNAME[k]=BODIES[k].name;
-  const o=document.createElement("option");o.value=k;o.textContent=BODIES[k].name;$("fBody").appendChild(o)});$("fBody").value="moon";
+function fillBodies(sel,withSym){[["Sun, Moon & planets",false],["Fixed stars",true]].forEach(([lab,st])=>{const og=document.createElement("optgroup");og.label=lab;
+  KEYS.filter(k=>!!BODIES[k].star===st).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=(withSym?BODIES[k].sym+" ":"")+BODIES[k].name;og.appendChild(o)});sel.appendChild(og)})}
+const SPAN={},BNAME={};KEYS.forEach(k=>{SPAN[k]={days:7,step:5};BNAME[k]=BODIES[k].name});fillBodies($("fBody"),false);$("fBody").value="moon";
 function crossings(body,target,from,max){
   const {days,step}=SPAN[body],st=step*6e4,end=from.getTime()+days*864e5,out=[];
   let t0=from.getTime(),d0=sd(bodyDeg(body,new Date(t0)),target);
@@ -682,7 +698,7 @@ function setForm(f){if(!FORMS[f])return;form=f;document.body.dataset.form=f;
   try{history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+(f==="explore"?`explore-${P.a}-${P.b}`:f))}catch(_){}
   lastSun=null;lastMoon=null;if(window.Astronomy)compute();if(window.ceToneInfo)window.ceToneInfo()}
 document.querySelectorAll(".forms [role=tab]").forEach(t=>t.onclick=()=>setForm(t.dataset.form));
-["ex1","ex2"].forEach((id,j)=>{const sel=$(id);KEYS.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=BODIES[k].sym+" "+BODIES[k].name;sel.appendChild(o)});
+["ex1","ex2"].forEach((id,j)=>{const sel=$(id);fillBodies(sel,true);
   sel.value=j?FORMS.explore.b:FORMS.explore.a;sel.onchange=()=>{FORMS.explore[j?"b":"a"]=sel.value;setForm("explore")}});
 setForm(form);
 $("geoLoc").onclick=()=>{const er=$("locErr");

@@ -6,16 +6,16 @@ The tabs at the top choose the engine form:
 
 - **Sun & Moon:** the Sun and the Moon.
 - **Mercury & Venus:** Mercury and Venus.
-- **Triad Explorer:** choose any two of the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto.
+- **Triad Explorer:** choose any two bodies: the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, or the fixed stars Algol, Sirius, Arcturus, Vega, Capella, Rigel, Betelgeuse, Aldebaran, Antares, Spica, Regulus, Fomalhaut and the Pleiades.
 
-Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. The page remembers the last tab used. To open a specific pair directly, add it to the end of the link, for example `#explore-mars-saturn`, or `#mercven` for Mercury & Venus.
+Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. Fixed stars start from their J2000 catalog positions, adjusted to the current date. The page remembers the last tab used. To open a specific pair directly, add it to the end of the link, for example `#explore-mars-saturn`, or `#mercven` for Mercury & Venus.
 
 ## Features
 
 - **Letters and cards:** each body's letter, exact degree and height above or below the horizon. In Sun & Moon, the Moon card also names the phase.
 - **Midpoint:** a green diamond on the degree ring, halfway between the two bodies along the shorter way around, with its own card.
 - **Location:** enter latitude and longitude, or press "Use my current location" to fill them in from your device.
-- **Find a Time:** finds when any of the ten bodies will reach a chosen letter or degree, with a "Show on dial" button for each result.
+- **Find a Time:** finds when any body or star will reach a chosen letter or degree, with a "Show on dial" button for each result.
 - **Sky Tones:** soft ambient music made from the dial. The first body's letter sets the key, the second body's letter sets where the bell chimes play, and the midpoint adds a middle tone. Press "Play sky tones" to start it, since browsers need a click before a page can play sound.
 
 ## Running it
@@ -28,6 +28,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_9. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_10. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
