@@ -12,7 +12,7 @@ Every body is placed by its actual compass bearing (azimuth) from your chosen lo
 
 ## Features
 
-- **Horizon circle:** a green circle around the Earth marks the horizon. A body outside the circle is above the horizon, and the farther out it sits, the higher it is in the sky. A body inside the circle is below the horizon and is shown dimmer.
+- **Horizon circle:** a green circle around the Earth marks the horizon. A body outside the circle is above the horizon, and the farther out it sits, the higher it is in the sky. A body inside the circle is below the horizon and is shown dimmer. Faint rings mark +30° and +60° above the horizon and −30° and −60° below it.
 
 - **Letters and cards:** each body's letter, exact degree and height above or below the horizon. In Sun & Moon, the Moon card also names the phase.
 - **Midpoint:** a green diamond on the degree ring, halfway between the two bodies along the shorter way around, with its own card.
@@ -30,6 +30,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_11. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_12. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
