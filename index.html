@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chromatic Engine · Triad Explorer</title>
+<title>Chromatic Engine · Triad Explorer · Horizon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7,7 +7,7 @@
 <style>
 /* Layout: one live dial (Sun + Moon on the fixed 26-letter wheel), two letter readouts, location line, builder's notes below. Solarpunk: sun-gold on garden green. */
 :root{
-  --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
+  --hz:#1f8a5e; --hzfill:#cfe3d7; --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
   --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --stb:#3a68ad; --stbglow:#c3d8fb; --stw:#5b6b7e; --stwglow:#e4ebf3; --sty:#a8740f; --styglow:#f4dc9c; --sto:#b85c17; --stoglow:#f6c79c; --str:#bb3a26; --strglow:#f6b3a5; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
   --sky1:#f2fbff; --sky2:#b3e0f2; --sky3:#5aa9cc; --halo:#fff3c2; --aura:#9fe6ff;
   --far:#8cc4dc; --mid:#4f93b4; --near:#1d5b78; --green:#3a9468; --green2:#86d1a2; --fol:#1f6a55;
@@ -17,13 +17,13 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
+  --hz:#5fe0a6; --hzfill:#0b2a22; --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
   --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
+  --hz:#5fe0a6; --hzfill:#0b2a22; --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
   --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
@@ -124,7 +124,10 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04e
 .explore .plus{font-size:13px;color:var(--muted);padding-bottom:8px}
 .polaris-mark{color:var(--sun);text-shadow:0 0 8px var(--glowc)}
 .empty{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:14px;padding:14px 16px}
-@media (prefers-reduced-motion:no-preference){.marker{transition:transform .9s ease}}
+@media (prefers-reduced-motion:no-preference){.marker,.mbody{transition:transform .9s ease,opacity .6s}.marker line{transition:all .9s ease}}
+.dialnote{text-align:center;margin:-12px 0 0;font-size:12.5px;color:var(--muted)}
+.dialnote b{color:var(--hz);font-weight:600}
+.hzlabel{font-family:var(--mono);font-size:6.4px;letter-spacing:.28em;fill:var(--hz);font-weight:600}
 </style>
 
 <div class="bg" aria-hidden="true">
@@ -181,6 +184,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <div class="tones"><button type="button" id="toneBtn" aria-pressed="false">▶ Play sky tones</button><span id="toneInfo"></span><label class="vol">Volume<input type="range" id="toneVol" min="0" max="100" value="50"></label></div>
 
   <svg class="dial" id="dial" viewBox="-24 -24 368 368" role="img" aria-label="The 26-letter wheel with the Sun and Moon positions"></svg>
+  <p class="note dialnote">Inside the <b>horizon circle</b> = below the horizon · outside = above it, and the farther out, the higher in the sky.</p>
 
   <section class="read" aria-live="polite">
     <div class="card sun"><div class="k" id="sunK">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div></div>
@@ -219,7 +223,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_10 · Triad Explorer · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_11 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -520,6 +524,16 @@ mk("circle",{cx:160,cy:-17,r:11,fill:"url(#phalo)"},pol);
 mk("path",{d:"M160 -24.5 L161.1 -18.1 L167.5 -17 L161.1 -15.9 L160 -9.5 L158.9 -15.9 L152.5 -17 L158.9 -18.1 Z",fill:"#fffdf2",stroke:"var(--sun)","stroke-width":.45,filter:"url(#pglow)"},pol);
 mk("path",{d:"M160 -20.2 L160.7 -17.7 L163.2 -17 L160.7 -16.3 L160 -13.8 L159.3 -16.3 L156.8 -17 L159.3 -17.7 Z",fill:"#fffdf2",transform:"rotate(45 160 -17)",opacity:.85},pol);
 mk("circle",{cx:160,cy:-17,r:1.6,fill:"#ffffff"},pol);
+// ---- Horizon: the green circle. Bodies sit outside it when above the horizon (farther out = higher), inside it when below.
+const HZ=66,TOP=101,LOW=31;
+mk("circle",{cx:160,cy:160,r:HZ,fill:"var(--hzfill)","fill-opacity":.55});
+mk("circle",{cx:160,cy:160,r:HZ,fill:"none",stroke:"var(--hz)","stroke-width":5,opacity:.22,filter:"blur(2px)"});
+mk("circle",{cx:160,cy:160,r:HZ,fill:"none",stroke:"var(--hz)","stroke-width":1.8});
+mk("circle",{cx:160,cy:160,r:(HZ+TOP)/2,fill:"none",stroke:"var(--line)","stroke-width":.7,"stroke-dasharray":"1.5 3"});
+{const d=mk("defs",{});mk("path",{id:"hzPath",d:`M ${160-HZ-3.5} 160 A ${HZ+3.5} ${HZ+3.5} 0 1 1 ${160+HZ+3.5} 160 A ${HZ+3.5} ${HZ+3.5} 0 1 1 ${160-HZ-3.5} 160`},d);
+ const t=mk("text",{class:"hzlabel"});[["8%","HORIZON"],["58%","HORIZON"]].forEach(([o,w])=>{const tp=mk("textPath",{href:"#hzPath",startOffset:o},t);tp.textContent=w});}
+const hzR=a=>a>=0?HZ+Math.min(a,90)/90*(TOP-HZ):Math.max(LOW,HZ+Math.max(a,-90)/90*(HZ-LOW)*1.6);
+function place(m,alt){const r=hzR(alt);m._b.style.transform=`translateY(${104-r}px)`;m._l.setAttribute("y2",160-r+12);m._b.style.opacity=alt>=0?1:.6}
 // earth
 mk("circle",{cx:160,cy:160,r:16,fill:"var(--ring)",stroke:"var(--leaf)","stroke-width":1.2});
 // simple globe: meridians and parallels
@@ -531,7 +545,7 @@ mk("line",{x1:144,y1:160,x2:176,y2:160,...gl});
 mk("path",{d:"M146.1 152 Q160 155.5 173.9 152",...gl,opacity:.8});
 mk("path",{d:"M146.1 168 Q160 164.5 173.9 168",...gl,opacity:.8});
 // markers: lines from earth + bodies, rotated as groups
-function marker(cls,color,draw){const g=mk("g",{class:"marker "+cls,style:"transform-origin:160px 160px"});mk("line",{x1:160,y1:142,x2:160,y2:66,stroke:color,"stroke-width":1.4,"stroke-dasharray":"2 3"},g);draw(g);return g}
+function marker(cls,color,draw){const g=mk("g",{class:"marker "+cls,style:"transform-origin:160px 160px"});g._l=mk("line",{x1:160,y1:142,x2:160,y2:66,stroke:color,"stroke-width":1.4,"stroke-dasharray":"2 3"},g);g._b=mk("g",{class:"mbody"},g);draw(g._b);return g}
 // ---- Bodies: every body the engine can place by compass bearing ----
 const ray=(g,c,gl)=>{for(let k=0;k<12;k++){const a=k*30*Math.PI/180;mk("line",{x1:160+11*Math.sin(a),y1:56-11*Math.cos(a),x2:160+15*Math.sin(a),y2:56-15*Math.cos(a),stroke:c,"stroke-width":1.4,"stroke-linecap":"round"},g)}mk("circle",{cx:160,cy:56,r:8,fill:gl,stroke:c,"stroke-width":1.2},g)};
 const halo=(g,gl,r)=>mk("circle",{cx:160,cy:56,r:r||11,fill:gl,opacity:.5},g);
@@ -601,6 +615,7 @@ function compute(){
   $("sunE").textContent=edgeNote(sunDeg);$("moonE").textContent=edgeNote(moonDeg);
   letterEls.forEach((t,i)=>{const on=LET[i]===sL||LET[i]===mL;t.setAttribute("fill",LET[i]===sL?P.color:LET[i]===mL?P.color2:"var(--muted)");t.setAttribute("font-size",on?19:15)});
   lastSun=rot(P.marker,sunDeg,lastSun);lastMoon=rot(P.marker2,moonDeg,lastMoon);
+  place(P.marker,hor.altitude);place(P.marker2,mhor.altitude);
   let gap=norm(moonDeg-sunDeg);if(gap>180)gap-=360;
   const midDeg=norm(sunDeg+gap/2);
   midTip.textContent=`${P.name}–${P.name2} midpoint: ${midDeg.toFixed(1)}° (${letterOf(midDeg)})`;
