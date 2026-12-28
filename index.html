@@ -60,6 +60,10 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-size:22px;letter-spacing:.06em}
 .brand span{color:var(--sun)}
+.story{align-self:center;text-align:center;font-family:var(--display);font-size:16px;letter-spacing:.03em;color:var(--ink);text-decoration:none;padding:9px 20px;border:1px solid var(--sun);border-radius:999px;background:color-mix(in srgb,var(--panel) 78%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--glowc) 40%,transparent)}
+.story span{color:var(--sun)}
+.story:hover{background:color-mix(in srgb,var(--glowc) 35%,var(--panel))}
+.story:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .clock{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .dial{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;display:block}
 .dial text{font-family:var(--display)}
@@ -172,6 +176,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
     <div class="brand">Chromatic <span>Engine</span></div>
     <div class="clock" id="clock"></div>
   </header>
+  <a class="story" href="comic.html"><span aria-hidden="true">✦</span> The Story Behind the Chromatic Engine</a>
   <div class="forms" role="tablist" aria-label="Engine form">
     <button type="button" role="tab" id="tabSun" data-form="sun" aria-selected="true"><span class="sym">☉</span>Sun &amp; Moon</button>
     <button type="button" role="tab" id="tabMV" data-form="mercven" aria-selected="false"><span class="sym"><span style="color:var(--merc)">☿</span><span style="color:var(--ven)">♀</span></span>Mercury &amp; Venus</button>
@@ -227,7 +232,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_17 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_18 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 

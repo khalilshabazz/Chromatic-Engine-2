@@ -23,9 +23,11 @@ Every body is placed by its actual compass bearing (azimuth) from your chosen lo
 - **Find a Time:** finds when any body or star will reach a chosen letter or degree, with a "Show on dial" button for each result.
 - **Sky Tones:** soft ambient music made from the dial. The first body's letter sets the key, the second body's letter sets where the bell chimes play, and the midpoint adds a middle tone. Press "Play sky tones" to start it, since browsers need a click before a page can play sound.
 
+- **The Story Behind the Chromatic Engine:** a link at the top of the page opens `comic.html`, the narrated comic *The Empty Seat*. The pages turn and each panel lights up in time with the narration. You can also turn the pages by hand.
+
 ## Running it
 
-Open `index.html` in any web browser. The whole app is in that one file.
+Open `index.html` in any web browser. The engine itself is all in that one file. The comic needs `comic.html`, the eleven `comic-page` images and `comic-narration.m4a` in the same folder as `index.html`.
 
 The sky calculator is built into the page, so it works without an outside website. If the built-in copy ever fails to start, the page loads the same version from jsDelivr as a backup.
 
@@ -33,6 +35,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_17. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_18. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
