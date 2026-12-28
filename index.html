@@ -8,7 +8,7 @@
 /* Layout: one live dial (Sun + Moon on the fixed 26-letter wheel), two letter readouts, location line, builder's notes below. Solarpunk: sun-gold on garden green. */
 :root{
   --hz:#1f8a5e; --hzfill:#cfe3d7; --bg:#e3f1f8; --panel:#f4fbff; --ink:#12303d; --muted:#4c6c79; --line:#b8d5e2;
-  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --stb:#3a68ad; --stbglow:#c3d8fb; --stw:#5b6b7e; --stwglow:#e4ebf3; --sty:#a8740f; --styglow:#f4dc9c; --sto:#b85c17; --stoglow:#f6c79c; --str:#bb3a26; --strglow:#f6b3a5; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
+  --sun:#b9810f; --sunglow:#f3c74f; --merc:#7a55b8; --mercglow:#c9b2f2; --ven:#c0507c; --venglow:#f6bfd3; --jup:#b8621b; --jupglow:#f5cf9f; --mars:#c23b26; --marsglow:#f5b5a8; --sat:#9a7a12; --satglow:#efdc94; --ura:#1f8f8a; --uraglow:#a9ece6; --nep:#2c58c0; --nepglow:#b3c7fb; --plu:#6d5848; --pluglow:#d9c9bc; --gc:#9a3d8c; --gcglow:#f3c8ec; --node:#4f5a9c; --nodeglow:#cdd3f6; --stb:#3a68ad; --stbglow:#c3d8fb; --stw:#5b6b7e; --stwglow:#e4ebf3; --sty:#a8740f; --styglow:#f4dc9c; --sto:#b85c17; --stoglow:#f6c79c; --str:#bb3a26; --strglow:#f6b3a5; --moon:#5f7486; --leaf:#2f7f58; --ring:#d4eaf3;
   --sky1:#f2fbff; --sky2:#b3e0f2; --sky3:#5aa9cc; --halo:#fff3c2; --aura:#9fe6ff;
   --far:#8cc4dc; --mid:#4f93b4; --near:#1d5b78; --green:#3a9468; --green2:#86d1a2; --fol:#1f6a55;
   --win:#fff1b8; --glowc:#ffe9a0; --ray:#fff8d8;
@@ -18,13 +18,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --hz:#5fe0a6; --hzfill:#0b2a22; --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --gc:#f2a8e8; --gcglow:#7d2f73; --node:#b9c1ff; --nodeglow:#4f5a9c; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --hz:#5fe0a6; --hzfill:#0b2a22; --bg:#06182a; --panel:#0d2438; --ink:#e3f2f8; --muted:#93b5c4; --line:#22445c;
-  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
+  --sun:#e9b440; --sunglow:#f7d36a; --merc:#c7a6ff; --mercglow:#8e6bd8; --ven:#ff9cc4; --venglow:#c2577f; --jup:#ffb36b; --jupglow:#b8621b; --mars:#ff7a66; --marsglow:#a8392a; --sat:#ecd273; --satglow:#8a6f12; --ura:#6ee6df; --uraglow:#1a7a76; --nep:#93b2ff; --nepglow:#2c4fa8; --plu:#d8c4b2; --pluglow:#6d5848; --gc:#f2a8e8; --gcglow:#7d2f73; --node:#b9c1ff; --nodeglow:#4f5a9c; --stb:#b6d1ff; --stbglow:#3a68ad; --stw:#eef3f9; --stwglow:#6a7c92; --sty:#ffe08a; --styglow:#a8740f; --sto:#ffbe80; --stoglow:#b85c17; --str:#ff9a84; --strglow:#bb3a26; --moon:#c9d8e4; --leaf:#7fd3a0; --ring:#123048;
   --sky1:#0f3556; --sky2:#082440; --sky3:#030f1c; --halo:#7fe3ff; --aura:#3fb8ff;
   --far:#0f3350; --mid:#0d3d5a; --near:#082a40; --green:#2a8a62; --green2:#5fd29a; --fol:#06301f;
   --win:#ffd77a; --glowc:#5fdcff; --ray:#9fe8ff; color-scheme:dark}
@@ -79,6 +79,9 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
 .card.mid .L{color:var(--leaf);font-size:clamp(52px,16vw,72px);text-shadow:0 0 16px color-mix(in srgb,var(--glowc) 45%,transparent)}
 .card .deg{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .card .sub{font-size:12.5px;color:var(--muted);text-align:center;min-height:1.4em}
+.card .nm{font-family:var(--display);font-size:15px;letter-spacing:.04em;color:var(--sun);text-align:center;margin-top:2px;text-shadow:0 0 10px color-mix(in srgb,var(--sunglow) 45%,transparent)}
+.moonname{font-family:var(--display);font-size:4.8px;letter-spacing:.02em;fill:var(--moon);paint-order:stroke;stroke:var(--panel);stroke-width:1.4px;stroke-linejoin:round}
+.sunname{font-family:var(--display);font-size:5px;letter-spacing:.02em;fill:var(--sun);paint-order:stroke;stroke:var(--panel);stroke-width:1.4px;stroke-linejoin:round}
 .card .edge{font-size:12px;color:var(--leaf);text-align:center;min-height:1.3em}
 .loc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:10px}
 .loc b{color:var(--ink);font-weight:600}
@@ -125,7 +128,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04e
 .polaris-mark{color:var(--sun);text-shadow:0 0 8px var(--glowc)}
 .empty{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:14px;padding:14px 16px}
 @media (prefers-reduced-motion:no-preference){.marker,.mbody{transition:transform .9s ease,opacity .6s}.marker line{transition:all .9s ease}}
-.dialnote{text-align:center;margin:-12px 0 0;font-size:12.5px;color:var(--muted)}
+.dialnote{text-align:center;margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 .dialnote b{color:var(--hz);font-weight:600}
 .altlabel{font-family:var(--mono);font-size:5px;fill:var(--hz);opacity:.75;paint-order:stroke;stroke:var(--panel);stroke-width:2.2px;stroke-linejoin:round}
 .hzlabel{font-family:var(--mono);font-size:6.4px;letter-spacing:.28em;fill:var(--hz);font-weight:600}
@@ -188,8 +191,8 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <p class="note dialnote">Inside the <b>horizon circle</b> = below the horizon · outside = above it. The faint rings mark 30° and 60° above and below.</p>
 
   <section class="read" aria-live="polite">
-    <div class="card sun"><div class="k" id="sunK">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div></div>
-    <div class="card moon"><div class="k" id="moonK">Moon</div><div class="L" id="moonL">–</div><div class="deg" id="moonD"></div><div class="sub" id="moonS"></div><div class="edge" id="moonE"></div></div>
+    <div class="card sun"><div class="k" id="sunK">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div><div class="nm" id="sunN" hidden></div></div>
+    <div class="card moon"><div class="k" id="moonK">Moon</div><div class="L" id="moonL">–</div><div class="deg" id="moonD"></div><div class="sub" id="moonS"></div><div class="edge" id="moonE"></div><div class="nm" id="moonN" hidden></div></div>
     <div class="card mid"><div class="k">◆ Midpoint</div><div class="L" id="midL">–</div><div class="deg" id="midD"></div><div class="sub" id="midS"></div><div class="edge" id="midE"></div></div>
   </section>
 
@@ -224,7 +227,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_12 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_17 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -513,7 +516,29 @@ function mk(t,a,parent){const e=document.createElementNS(ns,t);for(const k in a)
 mk("circle",{cx:160,cy:160,r:150,fill:"var(--panel)","fill-opacity":.82,stroke:"var(--line)","stroke-width":1});
 mk("circle",{cx:160,cy:160,r:112,fill:"none",stroke:"var(--line)","stroke-width":1});
 for(let i=0;i<26;i++){const [x1,y1]=P(112,i*W),[x2,y2]=P(150,i*W);mk("line",{x1,y1,x2,y2,stroke:"var(--line)","stroke-width":1})}
+// Sun names: 45 names, each covering 8° (1–8° Algenib … 353–360° Markab). Shown only while the Sun is on the dial.
+const SUN_NAMES=["Algenib", "Alpheratz", "Baten Kaitos", "Mirach", "Elnath", "Almach", "Zaurak", "Alcyone", "Aldebaran", "Rigel", "El Nath", "Propus", "Sirius", "Wasat", "Procyon", "Praesepe", "Kochab", "Merak", "Regulus", "Alioth", "Mizar", "Alcor", "Alkaid", "Vindemiatrix", "Bootes", "Arcturus", "Schale", "Kreux", "Waage", "Zentauri", "Akrab", "Rasalgethi", "Rasalhague", "Eltanin", "Bogen", "Vega", "Albireo", "Altair", "Brust", "Horn", "Sad Naschira", "Sadalmelek", "Deneb", "Achernar", "Markab"];
+const sunNameOf=d=>{d=norm(d);return SUN_NAMES[d===0?44:Math.ceil(d/8)-1]};
+const sunNameRange=d=>{d=norm(d);const i=d===0?44:Math.ceil(d/8)-1;return `${i*8+1}–${i*8+8}°`};
 const letterEls=LET.map((l,i)=>{const [x,y]=P(131,i*W+W/2);const t=mk("text",{x,y,"text-anchor":"middle","dominant-baseline":"central","font-size":15,fill:"var(--muted)"});t.textContent=l;return t});
+// Moon names: the 28 lunar stations, each 360/28 = 12°51′26″ wide, starting at 0° with station 1
+const MOON_NAMES=["Al-Sharatain", "Al-Butayn", "Al-Thurayya", "Al-Dabaran", "Al-Haq'ah", "Al-Han'ah", "Al-Dhira", "Al-Nathrah", "Al-Tarf", "Al-Jabhah", "Al-Zubrah", "Al-Sarfah", "Al-Awwa", "Al-Simak", "Al-Ghafr", "Al-Zubana", "Al-Iklil", "Al-Qalb", "Al-Shawlah", "Al-Na'aim", "Al-Baldah", "Sa'd al-Dhabih", "Sa'd Bula", "Sa'd al-Su'ud", "Sa'd al-Akhbiyah", "Al-Fargh al-Muqaddam", "Al-Fargh al-Mu'akhkhar", "Batn al-Hut"];
+const MW=360/28,dms=x=>{const d=Math.floor(x+1e-9),m=Math.floor((x-d)*60+1e-9),sec=Math.round(((x-d)*60-m)*60);return `${d}°${String(m).padStart(2,"0")}′${String(sec).padStart(2,"0")}″`};
+const moonIdx=d=>Math.min(27,Math.floor(norm(d)/MW));
+const moonNameOf=d=>MOON_NAMES[moonIdx(d)];
+const moonNameRange=d=>{const i=moonIdx(d);return `station ${i+1}, ${dms(i*MW)}–${dms((i+1)*MW)}`};
+function nameText(cls,r){const el=mk("text",{class:cls,"text-anchor":"middle","dominant-baseline":"central"}),tip=mk("title",{},el),tx=document.createTextNode("");el.appendChild(tx);return {el,tip,tx,r}}
+const NAMEEL={sun:nameText("sunname",118.5),moon:nameText("moonname",144.6)};
+// Show the named segment for the Sun and/or Moon when either is on the dial (in either slot)
+function showNames(F,degA,degB){const on={};if(F.a==="sun"||F.a==="moon")on[F.a]=["sunN",degA];if(F.b==="sun"||F.b==="moon")on[F.b]=["moonN",degB];
+  ["sunN","moonN"].forEach(id=>$(id).hidden=true);
+  for(const body of ["sun","moon"]){const N=NAMEEL[body];if(!on[body]){N.el.style.display="none";continue}
+    const [cardId,deg]=on[body],nm=body==="sun"?sunNameOf(deg):moonNameOf(deg),rng=body==="sun"?sunNameRange(deg):moonNameRange(deg);
+    const c=(Math.floor(norm(deg)/W)+.5)*W,[x,y]=P(N.r,c),rot=c>90&&c<270?c-180:c;
+    N.el.style.display="";N.el.setAttribute("x",x);N.el.setAttribute("y",y);N.el.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+    N.tx.textContent=nm;N.tip.textContent=`${body==="sun"?"Sun name":"Lunar station"}: ${nm} (${rng})`;
+    const card=$(cardId);card.hidden=false;card.textContent=nm;card.title=`${body==="sun"?"Sun name":"Lunar station"}: ${rng}`;
+    card.style.color=body==="sun"?"var(--sun)":"var(--moon)";card.style.textShadow=body==="sun"?"":"0 0 10px color-mix(in srgb,var(--moon) 35%,transparent)"}}
 for(let k=0;k<8;k++){const [x,y]=P(112,k*45);mk("circle",{cx:x,cy:y,r:2.4,fill:"var(--leaf)"})}
 // 360° degree ring outside the letters: 1° ticks, longer at 5° and 10°, a label every 10°
 for(let d=0;d<360;d++){const len=d%10===0?7:d%5===0?4.5:2.5;const [x1,y1]=P(150,d),[x2,y2]=P(150+len,d);mk("line",{x1,y1,x2,y2,stroke:d%10===0?"var(--muted)":"var(--line)","stroke-width":d%10===0?1:.7})}
@@ -568,15 +593,27 @@ const BODIES={
 // ---- Fixed stars: J2000 catalog positions (RA in hours, Dec in degrees) ----
 const starShape=(g,c,gl)=>{halo(g,gl,11);mk("path",{d:"M160 46.5 L162.2 53.8 L169.5 56 L162.2 58.2 L160 65.5 L157.8 58.2 L150.5 56 L157.8 53.8 Z",fill:gl,stroke:c,"stroke-width":1.3,"stroke-linejoin":"round"},g);mk("circle",{cx:160,cy:56,r:1.8,fill:c},g)};
 const clusterShape=(g,c,gl)=>{halo(g,gl,12);[[160,52.5,2.3],[155.2,56,1.8],[164.6,55,1.9],[158.4,60.2,1.7],[163.2,60.6,1.5],[156.2,50.6,1.4],[166,50.4,1.3]].forEach(([x,y,r])=>mk("circle",{cx:x,cy:y,r,fill:c},g))};
+const galaxyShape=(g,c,gl)=>{mk("ellipse",{cx:160,cy:56,rx:13,ry:7,fill:gl,opacity:.55,transform:"rotate(-25 160 56)"},g);
+  ln(g,c,"M160 56 C164 52.5 169.5 54 168.5 58.5 M160 56 C156 59.5 150.5 58 151.5 53.5 M160 56 C163 59 167 60.8 170 59.6 M160 56 C157 53 153 51.2 150 52.4",1.45);
+  mk("circle",{cx:160,cy:56,r:2.6,fill:"#fff6d8",stroke:c,"stroke-width":.8},g)};
 const STARS={
  algol:["Algol",3.136148,40.95564,"stw"],sirius:["Sirius",6.752478,-16.71611,"stb"],arcturus:["Arcturus",14.261020,19.18242,"sto"],
  vega:["Vega",18.615649,38.78369,"stb"],capella:["Capella",5.278155,45.99799,"sty"],rigel:["Rigel",5.242298,-8.20164,"stb"],
  betelgeuse:["Betelgeuse",5.919529,7.40706,"str"],aldebaran:["Aldebaran",4.598677,16.50930,"sto"],antares:["Antares",16.490128,-26.43200,"str"],
  spica:["Spica",13.419883,-11.16133,"stb"],regulus:["Regulus",10.139531,11.96719,"stb"],fomalhaut:["Fomalhaut",22.960847,-29.62225,"stw"],
- pleiades:["Pleiades",3.791411,24.10514,"stb"]};
-for(const k in STARS){const [name,ra,dec,v]=STARS[k];BODIES[k]={name,sym:k==="pleiades"?"✸":"★",star:true,ra,dec,c:`var(--${v})`,gl:`var(--${v}glow)`,draw:k==="pleiades"?clusterShape:starShape}}
+ pleiades:["Pleiades",3.791411,24.10514,"stb"],galcenter:["Galactic Center",17.761122,-29.00781,"gc"]};
+for(const k in STARS){const [name,ra,dec,v]=STARS[k];BODIES[k]={name,sym:k==="pleiades"?"✸":k==="galcenter"?"✺":"★",star:true,ra,dec,c:`var(--${v})`,gl:`var(--${v}glow)`,draw:k==="pleiades"?clusterShape:k==="galcenter"?galaxyShape:starShape}}
+// True Node: the Moon's ascending node from its osculating (true) orbit, as a point on the ecliptic of date
+const nodeShape=(g,c,gl)=>{halo(g,gl,11);ln(g,c,"M155.6 61.5 V55.5 A4.4 4.4 0 0 1 164.4 55.5 V61.5",1.7);mk("circle",{cx:155.6,cy:63.4,r:1.9,fill:"none",stroke:c,"stroke-width":1.4},g);mk("circle",{cx:164.4,cy:63.4,r:1.9,fill:"none",stroke:c,"stroke-width":1.4},g)};
+BODIES.truenode={name:"True Node",sym:"☊",point:true,c:"var(--node)",gl:"var(--nodeglow)",draw:nodeShape};
+function trueNodeLon(time){const st=Astronomy.GeoMoonState(time),R=Astronomy.Rotation_EQJ_ECT(time);
+  const r=Astronomy.RotateVector(R,new Astronomy.Vector(st.x,st.y,st.z,time)),v=Astronomy.RotateVector(R,new Astronomy.Vector(st.vx,st.vy,st.vz,time));
+  const hx=r.y*v.z-r.z*v.y,hy=r.z*v.x-r.x*v.z;return norm(Math.atan2(hx,-hy)*180/Math.PI)}
 // Where a body sits in the sky of date: planets from the sky calculator, stars precessed from J2000
-function eqOf(k,t,obs){const B=BODIES[k];if(!B.star)return Astronomy.Equator(Astronomy.Body[B.name],t,obs,true,true);
+function eqOf(k,t,obs){const B=BODIES[k];
+  if(k==="truenode"){const time=Astronomy.MakeTime(t),L=trueNodeLon(time)*Math.PI/180;
+    return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_ECT_EQD(time),new Astronomy.Vector(Math.cos(L),Math.sin(L),0,time)))}
+  if(!B.star)return Astronomy.Equator(Astronomy.Body[B.name],t,obs,true,true);
   const time=Astronomy.MakeTime(t),r=B.ra*15*Math.PI/180,d=B.dec*Math.PI/180;
   const v=new Astronomy.Vector(Math.cos(d)*Math.cos(r),Math.cos(d)*Math.sin(r),Math.sin(d),time);
   return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_EQJ_EQD(time),v))}
@@ -617,6 +654,7 @@ function compute(){
   $("sunS").textContent=hor.altitude>0?`Above the horizon · ${hor.altitude.toFixed(0)}° up`:`Below the horizon · ${(Math.round(hor.altitude)||0)}°`;
   $("moonS").textContent=P.b2!=="moon"?(mhor.altitude>0?`Above the horizon · ${mhor.altitude.toFixed(0)}° up`:`Below the horizon · ${(Math.round(mhor.altitude)||0)}°`):PHASES[Math.floor(norm(phase+22.5)/45)%8]+" · "+(mhor.altitude>0?`${mhor.altitude.toFixed(0)}° up`:"below the horizon");
   $("sunE").textContent=edgeNote(sunDeg);$("moonE").textContent=edgeNote(moonDeg);
+  showNames(P,sunDeg,moonDeg);
   letterEls.forEach((t,i)=>{const on=LET[i]===sL||LET[i]===mL;t.setAttribute("fill",LET[i]===sL?P.color:LET[i]===mL?P.color2:"var(--muted)");t.setAttribute("font-size",on?19:15)});
   lastSun=rot(P.marker,sunDeg,lastSun);lastMoon=rot(P.marker2,moonDeg,lastMoon);
   place(P.marker,hor.altitude);place(P.marker2,mhor.altitude);
@@ -648,8 +686,9 @@ const sd=(a,b)=>{let d=norm(a-b);return d>180?d-360:d};
 function bodyHor(body,t){const o=new Astronomy.Observer(loc.lat,loc.lon,0),eq=eqOf(body,t,o);
   return Astronomy.Horizon(t,o,eq.ra,eq.dec,"normal")}
 function bodyDeg(body,t){return norm(bodyHor(body,t).azimuth)}
-function fillBodies(sel,withSym){[["Sun, Moon & planets",false],["Fixed stars",true]].forEach(([lab,st])=>{const og=document.createElement("optgroup");og.label=lab;
-  KEYS.filter(k=>!!BODIES[k].star===st).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=(withSym?BODIES[k].sym+" ":"")+BODIES[k].name;og.appendChild(o)});sel.appendChild(og)})}
+const kindOf=k=>BODIES[k].point?"point":BODIES[k].star?"star":"body";
+function fillBodies(sel,withSym){[["Sun, Moon & planets","body"],["Lunar point","point"],["Fixed stars","star"]].forEach(([lab,st])=>{const og=document.createElement("optgroup");og.label=lab;
+  KEYS.filter(k=>kindOf(k)===st).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=(withSym?BODIES[k].sym+" ":"")+BODIES[k].name;og.appendChild(o)});sel.appendChild(og)})}
 const SPAN={},BNAME={};KEYS.forEach(k=>{SPAN[k]={days:7,step:5};BNAME[k]=BODIES[k].name});fillBodies($("fBody"),false);$("fBody").value="moon";
 function crossings(body,target,from,max){
   const {days,step}=SPAN[body],st=step*6e4,end=from.getTime()+days*864e5,out=[];
