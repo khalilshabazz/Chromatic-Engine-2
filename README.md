@@ -24,6 +24,7 @@ Every body is placed by its actual compass bearing (azimuth) from your chosen lo
 - **Sky Tones:** soft ambient music made from the dial. The first body's letter sets the key, the second body's letter sets where the bell chimes play, and the midpoint adds a middle tone. Press "Play sky tones" to start it, since browsers need a click before a page can play sound.
 
 - **The Story Behind the Chromatic Engine:** a link at the top of the page opens the narrated comic *The Empty Seat* as a [video on Google Drive](https://drive.google.com/file/d/1BwkhDYNp-UVELUfq8bAtpnBoFTamBZCO/view?usp=sharing), in a new tab.
+- **How to Use the Engine:** a second link opens the illustrated guide *How to Find Your Star* as a [video on Google Drive](https://drive.google.com/file/d/1Z1Z3u7V1E3Hwy0YYX-7fR_XtUEwkLMxQ/view?usp=sharing), in a new tab.
 
 ## Running it
 
@@ -35,6 +36,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_20. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_21. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
