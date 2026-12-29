@@ -232,7 +232,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_19 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_20 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -632,9 +632,11 @@ function PF(f){const F=FORMS[f],A=BODIES[F.a],B=BODIES[F.b];
 const formFor=b=>{const F=FORMS[form];if(F.a===b||F.b===b)return form;
   if(b==="sun"||b==="moon")return "sun";if(b==="mercury"||b==="venus")return "mercven";
   FORMS.explore.a=b;if(FORMS.explore.b===b)FORMS.explore.b=b==="saturn"?"mars":"saturn";$("ex1").value=FORMS.explore.a;$("ex2").value=FORMS.explore.b;return "explore"};
-let form="explore";
+let form="sun"; // the page always opens on Sun & Moon unless the link names another pair
 try{const h=location.hash.slice(1),m=h.match(/^explore-([a-z]+)-([a-z]+)$/);
-  if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2]}else if(FORMS[h])form=h}catch(_){}
+  // Older builds added #explore-mars-saturn to the address by themselves, so saved copies of it open on Sun & Moon
+  if(h==="explore-mars-saturn"){}
+  else if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2];form="explore"}else if(FORMS[h])form=h}catch(_){}
 // midpoint marker: small diamond sitting on the degree ring, halfway between Sun and Moon
 const midM=mk("g",{class:"marker midm",style:"transform-origin:160px 160px"});
 const midTip=mk("title",{},midM);
@@ -758,7 +760,7 @@ function setForm(f){if(!FORMS[f])return;form=f;document.body.dataset.form=f;
   $("dial").setAttribute("aria-label",`The 26-letter wheel with the ${P.name} and ${P.name2} positions`);
   document.querySelectorAll(".forms [role=tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.form===f?"true":"false"));
   {const v=$("fBody").value;if(v!==P.a&&v!==P.b)$("fBody").value=P.a}fHint();
-  try{history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+(f==="explore"?`explore-${P.a}-${P.b}`:f))}catch(_){}
+  try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(_){}
   lastSun=null;lastMoon=null;if(window.Astronomy)compute();if(window.ceToneInfo)window.ceToneInfo()}
 document.querySelectorAll(".forms [role=tab]").forEach(t=>t.onclick=()=>setForm(t.dataset.form));
 ["ex1","ex2"].forEach((id,j)=>{const sel=$(id);fillBodies(sel,true);

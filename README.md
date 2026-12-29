@@ -8,7 +8,7 @@ The tabs at the top choose the engine form:
 - **Mercury & Venus:** Mercury and Venus.
 - **Triad Explorer:** choose any two bodies: the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, the True Node (the Moon's ascending node, from its true orbit), or the fixed stars Algol, Sirius, Arcturus, Vega, Capella, Rigel, Betelgeuse, Aldebaran, Antares, Spica, Regulus, Fomalhaut, the Pleiades and the Galactic Center (Sagittarius A*).
 
-Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. Fixed stars start from their J2000 catalog positions, adjusted to the current date. The page remembers the last tab used. To open a specific pair directly, add it to the end of the link, for example `#explore-mars-saturn`, or `#mercven` for Mercury & Venus.
+Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. Fixed stars start from their J2000 catalog positions, adjusted to the current date. The page always opens on Sun & Moon. To open a specific pair directly instead, add it to the end of the link, for example `#explore-venus-jupiter`, or `#mercven` for Mercury & Venus.
 
 ## Features
 
@@ -35,6 +35,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_19. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_20. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
