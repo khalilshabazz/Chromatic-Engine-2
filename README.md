@@ -2,7 +2,9 @@
 
 A live dial on a 26-letter wheel. Every pair of bodies shown on the dial forms a triad with Polaris, which sits above 0° as the third point.
 
-The tabs at the top choose the engine form:
+Two buttons at the top open the videos "The Story Behind the Chromatic Engine" and "How to Use the Engine".
+
+The tabs below them choose the engine form. The page opens on Sun & Moon:
 
 - **Sun & Moon:** the Sun and the Moon.
 - **Mercury & Venus:** Mercury and Venus.
@@ -34,6 +36,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_18. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_22. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
