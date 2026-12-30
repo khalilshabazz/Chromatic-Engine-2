@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Chromatic Engine · Triad Explorer · Horizon</title>
+<title>Chromatic Engine · Triad Explorer · Names</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,11 +60,6 @@ body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand{font-family:var(--display);font-size:22px;letter-spacing:.06em}
 .brand span{color:var(--sun)}
-.story{align-self:center;text-align:center;font-family:var(--display);font-size:16px;letter-spacing:.03em;color:var(--ink);text-decoration:none;padding:9px 20px;border:1px solid var(--sun);border-radius:999px;background:color-mix(in srgb,var(--panel) 78%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--glowc) 40%,transparent)}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.story span{color:var(--sun)}
-.story:hover{background:color-mix(in srgb,var(--glowc) 35%,var(--panel))}
-.story:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .clock{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .dial{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;display:block}
 .dial text{font-family:var(--display)}
@@ -85,6 +80,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
 .card .deg{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .card .sub{font-size:12.5px;color:var(--muted);text-align:center;min-height:1.4em}
 .card .nm{font-family:var(--display);font-size:15px;letter-spacing:.04em;color:var(--sun);text-align:center;margin-top:2px;text-shadow:0 0 10px color-mix(in srgb,var(--sunglow) 45%,transparent)}
+.bodyname{font-family:var(--display);font-size:4.9px;letter-spacing:.02em;paint-order:stroke;stroke:var(--panel);stroke-width:1.4px;stroke-linejoin:round}
 .moonname{font-family:var(--display);font-size:4.8px;letter-spacing:.02em;fill:var(--moon);paint-order:stroke;stroke:var(--panel);stroke-width:1.4px;stroke-linejoin:round}
 .sunname{font-family:var(--display);font-size:5px;letter-spacing:.02em;fill:var(--sun);paint-order:stroke;stroke:var(--panel);stroke-width:1.4px;stroke-linejoin:round}
 .card .edge{font-size:12px;color:var(--leaf);text-align:center;min-height:1.3em}
@@ -177,10 +173,6 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
     <div class="brand">Chromatic <span>Engine</span></div>
     <div class="clock" id="clock"></div>
   </header>
-  <nav class="links" aria-label="Videos">
-  <a class="story" href="https://drive.google.com/file/d/1BwkhDYNp-UVELUfq8bAtpnBoFTamBZCO/view?usp=sharing" target="_blank" rel="noopener"><span aria-hidden="true">✦</span> The Story Behind the Chromatic Engine</a>
-  <a class="story" href="https://drive.google.com/file/d/1Z1Z3u7V1E3Hwy0YYX-7fR_XtUEwkLMxQ/view?usp=sharing" target="_blank" rel="noopener"><span aria-hidden="true">☉</span> How to Use the Engine</a>
-  </nav>
   <div class="forms" role="tablist" aria-label="Engine form">
     <button type="button" role="tab" id="tabSun" data-form="sun" aria-selected="true"><span class="sym">☉</span>Sun &amp; Moon</button>
     <button type="button" role="tab" id="tabMV" data-form="mercven" aria-selected="false"><span class="sym"><span style="color:var(--merc)">☿</span><span style="color:var(--ven)">♀</span></span>Mercury &amp; Venus</button>
@@ -236,7 +228,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_21 · Triad Explorer · Horizon · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_18 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -536,18 +528,27 @@ const MW=360/28,dms=x=>{const d=Math.floor(x+1e-9),m=Math.floor((x-d)*60+1e-9),s
 const moonIdx=d=>Math.min(27,Math.floor(norm(d)/MW));
 const moonNameOf=d=>MOON_NAMES[moonIdx(d)];
 const moonNameRange=d=>{const i=moonIdx(d);return `station ${i+1}, ${dms(i*MW)}–${dms((i+1)*MW)}`};
-function nameText(cls,r){const el=mk("text",{class:cls,"text-anchor":"middle","dominant-baseline":"central"}),tip=mk("title",{},el),tx=document.createTextNode("");el.appendChild(tx);return {el,tip,tx,r}}
-const NAMEEL={sun:nameText("sunname",118.5),moon:nameText("moonname",144.6)};
-// Show the named segment for the Sun and/or Moon when either is on the dial (in either slot)
-function showNames(F,degA,degB){const on={};if(F.a==="sun"||F.a==="moon")on[F.a]=["sunN",degA];if(F.b==="sun"||F.b==="moon")on[F.b]=["moonN",degB];
+// Mercury names: 72 names, each covering 5°, starting at 0° (0–5° Vehuiah … 355–360° Mumiah)
+const MERC_NAMES=["Vehuiah", "Jeliel", "Sitael", "Elemiah", "Mahasiah", "Lelahel", "Achaiah", "Kahetel", "Aziel", "Aladiah", "Lauviah", "Hahaiah", "Jezalel", "Mebahel", "Hariel", "Hakamiah", "Lanoiah", "Kaliel", "Leuviah", "Pahaliah", "Nelekael", "Jeiael", "Melahel", "Hahuiah", "Nith-Haiah", "Haaiah", "Jerathel", "Seeiah", "Reiel", "Omael", "Lekabel", "Vasariah", "Jehuiah", "Lehahiah", "Kevakiah", "Menadel", "Aniel", "Haamiah", "Rehael", "Ieiazel", "Hahahel", "Mikael", "Veubiah", "Ielahiah", "Sealiah", "Ariel", "Asaliah", "Mihael", "Vehuel", "Daniel", "Hahasiah", "Imamiah", "Nanael", "Nitahel", "Mebaiah", "Poiel", "Nemamiah", "Jeialel", "Harahel", "Mizrael", "Umabel", "Jah-Hel", "Anianuel", "Mehiel", "Damabiah", "Manakel", "Eiaiel", "Habuiah", "Rochel", "Jabamiah", "Haiel", "Mumiah"];
+const mercIdx=d=>Math.min(71,Math.floor(norm(d)/5));
+// Name sets by body: which list, how its range reads, label and colour. Shown only while that body is on the dial.
+const NAMESETS={
+ sun:{of:sunNameOf,range:sunNameRange,label:"Sun name",c:"var(--sun)",gl:"var(--sunglow)",pref:"in"},
+ moon:{of:moonNameOf,range:moonNameRange,label:"Lunar station",c:"var(--moon)",gl:"var(--moon)",pref:"out"},
+ mercury:{of:d=>MERC_NAMES[mercIdx(d)],range:d=>{const i=mercIdx(d);return `name ${i+1}, ${i*5}–${i*5+5}°`},label:"Mercury name",c:"var(--merc)",gl:"var(--mercglow)",pref:"out"}};
+const RAD={in:118.5,out:144.6};
+function nameText(){const el=mk("text",{class:"bodyname","text-anchor":"middle","dominant-baseline":"central"}),tip=mk("title",{},el),tx=document.createTextNode("");el.appendChild(tx);return {el,tip,tx}}
+const NAMEEL=[nameText(),nameText()];
+function showNames(F,degA,degB){
+  const slots=[[F.a,degA,"sunN"],[F.b,degB,"moonN"]].map(([b,d,id])=>NAMESETS[b]&&!(b===F.a&&id==="moonN"&&F.a===F.b)?{b,d,id,S:NAMESETS[b],pos:NAMESETS[b].pref}:null);
+  if(slots[0]&&slots[1]&&slots[0].pos===slots[1].pos)slots[1].b==="sun"||slots[0].b==="mercury"?slots[0].pos=slots[0].pos==="in"?"out":"in":slots[1].pos=slots[1].pos==="in"?"out":"in";
   ["sunN","moonN"].forEach(id=>$(id).hidden=true);
-  for(const body of ["sun","moon"]){const N=NAMEEL[body];if(!on[body]){N.el.style.display="none";continue}
-    const [cardId,deg]=on[body],nm=body==="sun"?sunNameOf(deg):moonNameOf(deg),rng=body==="sun"?sunNameRange(deg):moonNameRange(deg);
-    const c=(Math.floor(norm(deg)/W)+.5)*W,[x,y]=P(N.r,c),rot=c>90&&c<270?c-180:c;
-    N.el.style.display="";N.el.setAttribute("x",x);N.el.setAttribute("y",y);N.el.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
-    N.tx.textContent=nm;N.tip.textContent=`${body==="sun"?"Sun name":"Lunar station"}: ${nm} (${rng})`;
-    const card=$(cardId);card.hidden=false;card.textContent=nm;card.title=`${body==="sun"?"Sun name":"Lunar station"}: ${rng}`;
-    card.style.color=body==="sun"?"var(--sun)":"var(--moon)";card.style.textShadow=body==="sun"?"":"0 0 10px color-mix(in srgb,var(--moon) 35%,transparent)"}}
+  slots.forEach((sl,j)=>{const N=NAMEEL[j];if(!sl){N.el.style.display="none";return}
+    const nm=sl.S.of(sl.d),rng=sl.S.range(sl.d),c=(Math.floor(norm(sl.d)/W)+.5)*W,[x,y]=P(RAD[sl.pos],c),rot=c>90&&c<270?c-180:c;
+    N.el.style.display="";N.el.style.fill=sl.S.c;N.el.setAttribute("x",x);N.el.setAttribute("y",y);N.el.setAttribute("transform",`rotate(${rot} ${x} ${y})`);
+    N.tx.textContent=nm;N.tip.textContent=`${sl.S.label}: ${nm} (${rng})`;
+    const card=$(sl.id);card.hidden=false;card.textContent=nm;card.title=`${sl.S.label}: ${rng}`;
+    card.style.color=sl.S.c;card.style.textShadow=`0 0 10px color-mix(in srgb,${sl.S.gl} 40%,transparent)`})}
 for(let k=0;k<8;k++){const [x,y]=P(112,k*45);mk("circle",{cx:x,cy:y,r:2.4,fill:"var(--leaf)"})}
 // 360° degree ring outside the letters: 1° ticks, longer at 5° and 10°, a label every 10°
 for(let d=0;d<360;d++){const len=d%10===0?7:d%5===0?4.5:2.5;const [x1,y1]=P(150,d),[x2,y2]=P(150+len,d);mk("line",{x1,y1,x2,y2,stroke:d%10===0?"var(--muted)":"var(--line)","stroke-width":d%10===0?1:.7})}
@@ -636,11 +637,9 @@ function PF(f){const F=FORMS[f],A=BODIES[F.a],B=BODIES[F.b];
 const formFor=b=>{const F=FORMS[form];if(F.a===b||F.b===b)return form;
   if(b==="sun"||b==="moon")return "sun";if(b==="mercury"||b==="venus")return "mercven";
   FORMS.explore.a=b;if(FORMS.explore.b===b)FORMS.explore.b=b==="saturn"?"mars":"saturn";$("ex1").value=FORMS.explore.a;$("ex2").value=FORMS.explore.b;return "explore"};
-let form="sun"; // the page always opens on Sun & Moon unless the link names another pair
+let form="explore";
 try{const h=location.hash.slice(1),m=h.match(/^explore-([a-z]+)-([a-z]+)$/);
-  // Older builds added #explore-mars-saturn to the address by themselves, so saved copies of it open on Sun & Moon
-  if(h==="explore-mars-saturn"){}
-  else if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2];form="explore"}else if(FORMS[h])form=h}catch(_){}
+  if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2]}else if(FORMS[h])form=h}catch(_){}
 // midpoint marker: small diamond sitting on the degree ring, halfway between Sun and Moon
 const midM=mk("g",{class:"marker midm",style:"transform-origin:160px 160px"});
 const midTip=mk("title",{},midM);
@@ -764,7 +763,7 @@ function setForm(f){if(!FORMS[f])return;form=f;document.body.dataset.form=f;
   $("dial").setAttribute("aria-label",`The 26-letter wheel with the ${P.name} and ${P.name2} positions`);
   document.querySelectorAll(".forms [role=tab]").forEach(t=>t.setAttribute("aria-selected",t.dataset.form===f?"true":"false"));
   {const v=$("fBody").value;if(v!==P.a&&v!==P.b)$("fBody").value=P.a}fHint();
-  try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+  try{history.replaceState(null,"",f==="sun"?location.pathname+location.search:"#"+(f==="explore"?`explore-${P.a}-${P.b}`:f))}catch(_){}
   lastSun=null;lastMoon=null;if(window.Astronomy)compute();if(window.ceToneInfo)window.ceToneInfo()}
 document.querySelectorAll(".forms [role=tab]").forEach(t=>t.onclick=()=>setForm(t.dataset.form));
 ["ex1","ex2"].forEach((id,j)=>{const sel=$(id);fillBodies(sel,true);
