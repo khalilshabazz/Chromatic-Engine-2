@@ -210,7 +210,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
   <section class="read" aria-live="polite">
     <div class="card sun"><div class="k" id="sunK">Sun</div><div class="L" id="sunL">–</div><div class="deg" id="sunD"></div><div class="sub" id="sunS"></div><div class="edge" id="sunE"></div><div class="nm" id="sunN" hidden></div></div>
     <div class="card moon"><div class="k" id="moonK">Moon</div><div class="L" id="moonL">–</div><div class="deg" id="moonD"></div><div class="sub" id="moonS"></div><div class="edge" id="moonE"></div><div class="nm" id="moonN" hidden></div></div>
-    <div class="card gate" id="gateCard" hidden><div class="k">Morech wheel · at G (85°)</div><div class="L" id="gateDeg">–</div><div class="nm" id="gateName"></div><div class="sub" id="gateSub"></div></div>
+    <div class="card gate" id="gateCard" hidden><div class="k">Morech wheel · at G (90°)</div><div class="L" id="gateDeg">–</div><div class="nm" id="gateName"></div><div class="sub" id="gateSub"></div></div>
     <div class="card mid"><div class="k">◆ Midpoint</div><div class="L" id="midL">–</div><div class="deg" id="midD"></div><div class="sub" id="midS"></div><div class="edge" id="midE"></div></div>
   </section>
 
@@ -245,7 +245,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_23 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_28 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -638,6 +638,8 @@ function trueNodeLon(time){const st=Astronomy.GeoMoonState(time),R=Astronomy.Rot
   const hx=r.y*v.z-r.z*v.y,hy=r.z*v.x-r.x*v.z;return norm(Math.atan2(hx,-hy)*180/Math.PI)}
 // Where a body sits in the sky of date: planets from the sky calculator, stars precessed from J2000
 function eqOf(k,t,obs){const B=BODIES[k];
+  if(k==="sheratan"){const time=Astronomy.MakeTime(t),L=MORECH_LON*Math.PI/180; // Morech = degree 1, on the ecliptic of date at geocentric tropical MORECH_LON
+    return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_ECT_EQD(time),new Astronomy.Vector(Math.cos(L),Math.sin(L),0,time)))}
   if(k==="truenode"){const time=Astronomy.MakeTime(t),L=trueNodeLon(time)*Math.PI/180;
     return Astronomy.EquatorFromVector(Astronomy.RotateVector(Astronomy.Rotation_ECT_EQD(time),new Astronomy.Vector(Math.cos(L),Math.sin(L),0,time)))}
   if(!B.star)return Astronomy.Equator(Astronomy.Body[B.name],t,obs,true,true);
@@ -654,7 +656,22 @@ function PF(f){const F=FORMS[f],A=BODIES[F.a],B=BODIES[F.b];
 const formFor=b=>{const F=FORMS[form];if(F.a===b||F.b===b)return form;
   if(b==="sun"||b==="moon")return "sun";if(b==="mercury"||b==="venus")return "mercven";
   FORMS.explore.a=b;if(FORMS.explore.b===b)FORMS.explore.b=b==="saturn"?"mars":"saturn";$("ex1").value=FORMS.explore.a;$("ex2").value=FORMS.explore.b;return "explore"};
-let form="sun";BODIES.sheratan.ring=true;BODIES.sheratan.menu="Morech (Sheratan, β Arietis)";
+let form="sun";BODIES.sheratan.ring=true;// Morech wheel: degree 1 (Morech) = the first degree of Aries (geocentric tropical 0°–1°).
+// The degree read at 90° (G) is the Ascendant: the tropical ecliptic degree rising on the eastern horizon at your location,
+// the same AC shown on the Astrodienst (astro.com) chart of the moment. Checked against that chart for Richmond, VA,
+// Dec 31, 2026 at 11:01:54 AM: AC 18°46′48″ Pisces (engine: 18°46′50″).
+const MORECH_LON=0;
+function ascendant(date){const t=Astronomy.MakeTime(date),T=t.tt/36525,eps=(23.439291-0.0130042*T)*Math.PI/180;
+  const ramc=norm(Astronomy.SiderealTime(t)*15+loc.lon)*Math.PI/180,phi=loc.lat*Math.PI/180;
+  return norm(Math.atan2(Math.cos(ramc),-(Math.sin(ramc)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))*180/Math.PI)}
+const morechAz=date=>norm(GATE+ascendant(date)); // where wheel degree 1 sits on the dial when the wheel is set by the Ascendant
+const zfmt=x=>{const z=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],d=x%30,m=(d%1)*60;return `${Math.floor(d)}°${String(Math.floor(m)).padStart(2,"0")}′ ${z[Math.floor(x/30)]}`};
+BODIES.sheratan.menu="Morech wheel";
+// Sheratan (β Arietis) itself, J2000 catalog position; its tropical longitude tells which wheel degree it sits on (about 34°, so degree 35)
+const SHER={ra:1.910669,dec:20.80803};
+function sherTropLon(time){const r=SHER.ra*15*Math.PI/180,d=SHER.dec*Math.PI/180;
+  const v=Astronomy.RotateVector(Astronomy.Rotation_EQJ_ECT(time),new Astronomy.Vector(Math.cos(d)*Math.cos(r),Math.cos(d)*Math.sin(r),Math.sin(d),time));
+  return norm(Math.atan2(v.y,v.x)*180/Math.PI)}
 // ---- Sheratan ring: an outer ring concentric to the 360° dial, with one point at Sheratan's live compass bearing.
 // Shown only while Sheratan is chosen in the Triad Explorer.
 const SR=193;
@@ -664,17 +681,19 @@ mk("circle",{cx:160,cy:160,r:SR,fill:"none",stroke:"var(--stw)","stroke-width":.
 // The Morech wheel's own 360 degrees, numbered 1–360 starting at Morech (Sheratan) and counting the way the sky brings them to the eastern horizon
 // Names for Morech wheel degrees 1–360 (degree 1 = Morech … degree 360 = Boria)
 const MORECH_NAMES=["Morech", "Malacha", "Ecdulon", "Lurchi", "Aspadit", "Nascela", "Opollogon", "Ramara", "Anamil", "Tabori", "Igigi", "Bialode", "Opilon", "Jrachro", "Golog", "Argilo", "Barnel", "Sernpolo", "Hyris", "Hahadu", "Oromonas", "Bekaro", "Belifares", "Nadele", "Yromus", "Hadcu", "Balachman", "Jugula", "Secabmi", "Calacha", "Serap", "Molabeda", "Manmes", "Faluna", "Nasi", "Conioli", "Carubot", "Jajaregi", "Orienell", "Concario", "Dosom", "Galago", "Paguldez", "Pafessa", "Jromoni", "Tardoe", "Ubarim", "Magelucha", "Chadail", "Charagi", "Hagos", "Hyla", "Camarion", "Camalo", "Baalto", "Amalomi", "Gagison", "Carahami", "Calamos", "Sapasani", "Proxones", "Yparcha", "Obedemah", "Padidi", "Peralit", "Isnirki", "Morilon", "Golema", "Timiran", "Golemi", "Darachin", "Bagoloni", "Paschy", "Amami", "Pigios", "Cepacha", "Urgivoh", "Amagestol", "Debam", "Kolani", "Mimosah", "Eneki", "Corilon", "Ygarimi", "Jamaih", "Bilifo", "Mafalach", "Kaflesi", "Sibolas", "Seneol", "Nablum", "Nudatoni", "Jachil", "Helali", "Emfalion", "Pliroki", "Losimon", "Kiliki", "Oramos", "Tarato", "Horomar", "Tmako", "Nimalon", "Camalo", "Nimtrix", "Kalote", "Ysquiron", "Sikesti", "Abagrion", "Kibigili", "Arakuson", "Maggio", "Dirilisin", "Akahimo", "Aragor", "Granona", "Zagol", "Mennolika", "Forfasan", "Charonthona", "Kosem", "Methaera", "Jvar", "Mahra", "Paruch", "Aslotama", "Kagaros", "Romasara", "Anemalon", "Tabbata", "Ahahbon", "Akanejonaho", "Horog", "Texai", "Herich", "Ychniag", "Odac", "Mechebbera", "Paschan", "Corocona", "Rimog", "Abbetira", "Eralicarison", "Golopa", "Jgakys", "Pagalusta", "Ichdison", "Takarosa", "Andrachor", "Carona", "Peresch", "Bruahi", "Moschel", "Raschea", "Girmil", "Zagriona", "Ygilon", "Alpaso", "Kirek", "Buriuh", "Yraganon", "Argaro", "Algebol", "Karasa", "Akirgi", "Basanola", "Rotor", "Tigrapho", "Cobel", "Hipogo", "Iserag", "Breffeo", "Elipinon", "Naniroa", "Olaski", "Hyrmiua", "Sumuram", "Astolitu", "Notiser", "Regerio", "Thirana", "Apollyon", "Peekah", "Nogah", "Tolet", "Parmasa", "Gesegos", "Soteri", "Batamabub", "Omana", "Lagiros", "Afrei", "Rigolon", "Rigita", "Tapum", "Nachero", "Arator", "Malata", "Arioth", "Agikus", "Cheikaseph", "Ornion", "Gariniranus", "Istaroth", "Haiamon", "Canali", "Aglasis", "Merki", "Filakon", "Megalogi", "Aluph", "Schaluah", "Hasperim", "Adae", "Helmis", "Sarasi", "Ugefor", "Amilee", "Ranar", "Caraschi", "Eralier", "Sagara", "Trasorim", "Schulego", "Hipolopos", "Natolisa", "Butharusch", "Tagora", "Panari", "Nagar", "Kofan", "Schaluach", "Sipillipis", "Tedea", "Semechle", "Radina", "Hachamel", "Anadi", "Horasul", "Irmano", "Neschamah", "Myrmo", "Kathim", "Erimites", "Asinel", "Geriola", "Asoreg", "Ramage", "Namalon", "Dimurga", "Golog", "Ugali", "Elason", "Giria", "Hosun", "Mesah", "Harkinon", "Petuno", "Caboneton", "Echagi", "Batirunos", "Hillaro", "Ergomion", "Ikon", "Alosom", "Gezero", "Agasoly", "Ekore", "Saris", "Elami", "Milon", "Melamo", "Porphora", "Trapi", "Jonion", "Afolono", "Paruchu", "Pormatho", "Ampholion", "Kogid", "Cermiel", "Erimihala", "Trisacha", "Afimo", "Garses", "Masadu", "Arabim", "Amia", "Kamual", "Parachmo", "Cochaly", "Ybario", "Lotifar", "Kama", "Segosel", "Sarsiee", "Kiliosa", "Rosora", "Ekorim", "Ramgisa", "Frasis", "Pother", "Badet", "Naga", "Asturel", "Liriell", "Siges", "Metosee", "Abusis", "Panfodra", "Hagus", "Hatuny", "Gagolchon", "Bafa", "Ugirpon", "Capipa", "Koreh", "Somi", "Erytar", "Kosirma", "Jenuri", "Altono", "Chimurgu", "Arisaka", "Boreb", "Soesma", "Ebaron", "Negani", "Nelion", "Sirigilis", "Haja", "Schad", "Kohen", "Echami", "Flabison", "Alagill", "Atherom", "Porascho", "Egention", "Siria", "Vollman", "Hagomi", "Klorecha", "Baroa", "Gomognu", "Fermetu", "Forsteton", "Lotogi", "Nearah", "Dagio", "Nephasser", "Armefia", "Kaerlesa", "Bileka", "Ugolog", "Tmiti", "Zalones", "Cigila", "Ylemis", "Boria"];
-const GATE=85; // the reading point on the dial: 85°, in letter G
+const GATE=90; // the reading point on the dial: 90°, the middle of letter G
 const shWheel=mk("g",{class:"shwheel"},shRing);
 for(let k=1;k<=360;k++){const a=-(k-1),big=(k-1)%10===0,lab=k===1||k%30===0;const [x1,y1]=P(SR-(big?3.2:1.6),a),[x2,y2]=P(SR+(big?3.2:1.6),a);
   mk("line",{x1,y1,x2,y2,stroke:"var(--stw)","stroke-width":big?.7:.35,opacity:big?.75:.45},shWheel);
   if(lab){const [x,y]=P(SR-7.5,a);const t=mk("text",{x,y,class:"whlabel","text-anchor":"middle","dominant-baseline":"central",transform:`rotate(${a} ${x} ${y})`},shWheel);t.textContent=k}}
-// the gate at 85°: a small bracket on the outer wheel showing which degree is passing letter G
+// the gate at 90°: a small bracket on the outer wheel showing which degree is passing letter G
 {const g=mk("g",{class:"gate"},shRing),[ax,ay]=P(SR+9,GATE),[bx,by]=P(SR-12,GATE);
  mk("line",{x1:ax,y1:ay,x2:bx,y2:by,stroke:"var(--leaf)","stroke-width":1.1,"stroke-dasharray":"1.5 1.5"},g);
  const [px,py]=P(SR+11.5,GATE);mk("path",{d:`M ${px} ${py-3} L ${px-4.5} ${py} L ${px} ${py+3} Z`,fill:"var(--leaf)",transform:`rotate(${GATE-90} ${px} ${py})`},g);}
 {const dd=mk("defs",{},shRing);mk("path",{id:"shPath",d:`M ${160-SR-4.5} 160 A ${SR+4.5} ${SR+4.5} 0 1 1 ${160+SR+4.5} 160 A ${SR+4.5} ${SR+4.5} 0 1 1 ${160-SR-4.5} 160`},dd);
  const t=mk("text",{class:"shlabel"},shRing);[["30%","MORECH WHEEL"],["80%","MORECH WHEEL"]].forEach(([o,w])=>{const tp=mk("textPath",{href:"#shPath",startOffset:o},t);tp.textContent=w})}
+const sherDot=mk("g",{class:"sherdot"},shRing);const sherTip=mk("title",{},sherDot);
+mk("circle",{cx:0,cy:0,r:2.6,fill:"none",stroke:"var(--stw)","stroke-width":.9},sherDot);mk("circle",{cx:0,cy:0,r:1,fill:"var(--stw)"},sherDot);
 const shPt=mk("g",{class:"shpt"},shRing);const shTip=mk("title",{},shPt);
 mk("circle",{cx:0,cy:0,r:9,fill:"var(--stwglow)",opacity:.55},shPt);
 mk("path",{d:"M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6 Z",fill:"#fffdf4",stroke:"var(--stw)","stroke-width":.8},shPt);
@@ -684,10 +703,12 @@ function updShRing(F,degA,degB,altA,altB){const on=F.a==="sheratan"?[degA,altA]:
   ["sheratan1","sheratan2"].forEach(()=>{});if(!on)return;
   const [d,alt]=on,[x,y]=P(SR,d);
   shWheel.setAttribute("transform",`rotate(${d.toFixed(3)} 160 160)`);
-  const k=Math.floor(norm(d-GATE)+1e-9)%360+1,nm=MORECH_NAMES[k-1];
+  const tnow=viewAt||new Date(),asc=ascendant(tnow),k=Math.floor(asc)%360+1,nm=MORECH_NAMES[k-1];
   $("gateCard").hidden=false;$("gateDeg").textContent=k+"°";$("gateName").textContent=nm||"Name to come";$("gateName").style.opacity=nm?1:.55;
-  $("gateSub").textContent=`Morech wheel degree ${k} is passing 85° (G) · Morech itself (degree 1) is at ${d.toFixed(1)}° (${letterOf(d)})`;shPt.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.3)`);shPt.style.opacity=alt>=0?1:.5;
-  shTip.textContent=`Morech (Sheratan, β Arietis) · degree 1 · ${d.toFixed(1)}° (${letterOf(d)}) · ${alt>=0?alt.toFixed(0)+"° above":(Math.round(-alt)||0)+"° below"} the horizon`}
+  const sl=sherTropLon(Astronomy.MakeTime(tnow)),sdeg=Math.floor(sl)+1,sa=norm(d-sl),[sx,sy]=P(SR,sa);
+  sherDot.setAttribute("transform",`translate(${sx.toFixed(2)} ${sy.toFixed(2)})`);sherTip.textContent=`Sheratan (β Arietis), the star · wheel degree ${sdeg} (tropical ${sl.toFixed(1)}°)`;
+  $("gateSub").textContent=`Ascendant ${zfmt(asc)} (tropical ${asc.toFixed(2)}°) → wheel degree ${k} at 90° (G) · Morech (degree 1, 0° Aries) is at ${d.toFixed(1)}° (${letterOf(d)}) · the star Sheratan sits at degree ${sdeg}`;shPt.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(1.3)`);shPt.style.opacity=alt>=0?1:.5;
+  shTip.textContent=`Morech · degree 1 · first degree of Aries · ${d.toFixed(1)}° (${letterOf(d)}) · ${alt>=0?alt.toFixed(0)+"° above":(Math.round(-alt)||0)+"° below"} the horizon`}
 try{const h=location.hash.slice(1),m=h.match(/^explore-([a-z]+)-([a-z]+)$/);
   if(m&&BODIES[m[1]]&&BODIES[m[2]]){FORMS.explore.a=m[1];FORMS.explore.b=m[2]}else if(FORMS[h])form=h}catch(_){}
 // midpoint marker: small diamond sitting on the degree ring, halfway between Sun and Moon
@@ -704,10 +725,10 @@ function compute(){
   const P=PF(form);
   const meq=eqOf(P.b,now,obs);
   const mhor=Astronomy.Horizon(now,obs,meq.ra,meq.dec,"normal");
-  const moonDeg=norm(mhor.azimuth);                   // second body's actual compass bearing from true north (Moon, or Sun in the planet forms)
+  let moonDeg=norm(mhor.azimuth);if(P.b==="sheratan")moonDeg=morechAz(now);                   // second body's actual compass bearing from true north (Moon, or Sun in the planet forms)
   const eq=eqOf(P.a,now,obs);
   const hor=Astronomy.Horizon(now,obs,eq.ra,eq.dec,"normal");
-  const sunDeg=norm(hor.azimuth);                     // compass bearing from true north
+  let sunDeg=norm(hor.azimuth);if(P.a==="sheratan")sunDeg=morechAz(now);                     // compass bearing from true north
   const sL=letterOf(sunDeg),mL=letterOf(moonDeg);
   $("sunL").textContent=sL;$("moonL").textContent=mL;
   $("sunD").textContent=sunDeg.toFixed(1)+"°";$("moonD").textContent=moonDeg.toFixed(1)+"°";
