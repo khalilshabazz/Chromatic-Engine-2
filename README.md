@@ -8,11 +8,13 @@ The tabs below them choose the engine form. The page opens on Sun & Moon:
 
 - **Sun & Moon:** the Sun and the Moon.
 - **Mercury & Venus:** Mercury and Venus.
-- **Triad Explorer:** choose any two bodies: the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, the True Node (the Moon's ascending node, from its true orbit), or the fixed stars Algol, Sirius, Arcturus, Vega, Capella, Rigel, Betelgeuse, Aldebaran, Antares, Spica, Regulus, Fomalhaut, the Pleiades and the Galactic Center (Sagittarius A*).
+- **Triad Explorer:** choose any two bodies: the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune and Pluto, the True Node (the Moon's ascending node, from its true orbit), or the fixed stars Algol, Sirius, Arcturus, Vega, Capella, Rigel, Betelgeuse, Aldebaran, Antares, Spica, Regulus, Fomalhaut, the Pleiades, the Galactic Center (Sagittarius A*) and Morech (Sheratan, β Arietis).
 
 Every body is placed by its actual compass bearing (azimuth) from your chosen location, measured clockwise from true north. Fixed stars start from their J2000 catalog positions, adjusted to the current date. The page remembers the last tab used. To open a specific pair directly, add it to the end of the link, for example `#explore-mars-saturn`, or `#mercven` for Mercury & Venus.
 
 ## Features
+
+- **Morech wheel:** choosing Morech (Sheratan, β Arietis) in the Triad Explorer adds an outer ring around the degree circle. Morech is a single point on that ring at its live compass bearing, and marks degree 1 of the ring's own 360 degrees, which turn with it. A card shows the ring degree passing 85° (letter G) and its name, from Morech (1) to Boria (360). The degrees reach G in rising order as the sky turns, one about every 4 minutes.
 
 - **Sun names:** whenever the Sun is on the dial, the name for its current degree appears inside the Sun's lit letter box and on the Sun card. There are 45 names, each covering 8°, from Algenib (1–8°) around to Markab (353–360°).
 - **Lunar stations:** whenever the Moon is on the dial, the name of its current lunar station appears inside the Moon's lit letter box (on the outer side) and on the Moon card. The 28 stations divide the wheel into equal segments of 12°51′26″, starting at 0° with Al-Sharatain and ending with Batn al-Hut.
@@ -36,6 +38,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_22. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_23. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
