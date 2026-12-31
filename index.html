@@ -245,7 +245,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_28 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_29 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -548,11 +548,15 @@ const moonNameRange=d=>{const i=moonIdx(d);return `station ${i+1}, ${dms(i*MW)}�
 // Mercury names: 72 names, each covering 5°, starting at 0° (0–5° Vehuiah … 355–360° Mumiah)
 const MERC_NAMES=["Vehuiah", "Jeliel", "Sitael", "Elemiah", "Mahasiah", "Lelahel", "Achaiah", "Kahetel", "Aziel", "Aladiah", "Lauviah", "Hahaiah", "Jezalel", "Mebahel", "Hariel", "Hakamiah", "Lanoiah", "Kaliel", "Leuviah", "Pahaliah", "Nelekael", "Jeiael", "Melahel", "Hahuiah", "Nith-Haiah", "Haaiah", "Jerathel", "Seeiah", "Reiel", "Omael", "Lekabel", "Vasariah", "Jehuiah", "Lehahiah", "Kevakiah", "Menadel", "Aniel", "Haamiah", "Rehael", "Ieiazel", "Hahahel", "Mikael", "Veubiah", "Ielahiah", "Sealiah", "Ariel", "Asaliah", "Mihael", "Vehuel", "Daniel", "Hahasiah", "Imamiah", "Nanael", "Nitahel", "Mebaiah", "Poiel", "Nemamiah", "Jeialel", "Harahel", "Mizrael", "Umabel", "Jah-Hel", "Anianuel", "Mehiel", "Damabiah", "Manakel", "Eiaiel", "Habuiah", "Rochel", "Jabamiah", "Haiel", "Mumiah"];
 const mercIdx=d=>Math.min(71,Math.floor(norm(d)/5));
+// Jupiter names: 12 names, each covering 30°, starting at Polaris (0°) with Malchjdael and ending with Jophaniel (330–360°)
+const JUP_NAMES=["Malchjdael", "Asmodel", "Ambriel", "Murjel", "Verchiel", "Hamaliel", "Zuriel", "Carmel", "Aduachiel", "Hanael", "Cambiel", "Jophaniel"];
+const jupIdx=d=>Math.min(11,Math.floor(norm(d)/30));
 // Name sets by body: which list, how its range reads, label and colour. Shown only while that body is on the dial.
 const NAMESETS={
  sun:{of:sunNameOf,range:sunNameRange,label:"Sun name",c:"var(--sun)",gl:"var(--sunglow)",pref:"in"},
  moon:{of:moonNameOf,range:moonNameRange,label:"Lunar station",c:"var(--moon)",gl:"var(--moon)",pref:"out"},
- mercury:{of:d=>MERC_NAMES[mercIdx(d)],range:d=>{const i=mercIdx(d);return `name ${i+1}, ${i*5}–${i*5+5}°`},label:"Mercury name",c:"var(--merc)",gl:"var(--mercglow)",pref:"out"}};
+ mercury:{of:d=>MERC_NAMES[mercIdx(d)],range:d=>{const i=mercIdx(d);return `name ${i+1}, ${i*5}–${i*5+5}°`},label:"Mercury name",c:"var(--merc)",gl:"var(--mercglow)",pref:"out"},
+ jupiter:{of:d=>JUP_NAMES[jupIdx(d)],range:d=>{const i=jupIdx(d);return `name ${i+1}, ${i*30}–${i*30+30}°`},label:"Jupiter name",c:"var(--jup)",gl:"var(--jupglow)",pref:"out"}};
 const RAD={in:118.5,out:144.6};
 function nameText(){const el=mk("text",{class:"bodyname","text-anchor":"middle","dominant-baseline":"central"}),tip=mk("title",{},el),tx=document.createTextNode("");el.appendChild(tx);return {el,tip,tx}}
 const NAMEEL=[nameText(),nameText()];
