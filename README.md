@@ -20,6 +20,7 @@ Every body is placed by its actual compass bearing (azimuth) from your chosen lo
 - **Lunar stations:** whenever the Moon is on the dial, the name of its current lunar station appears inside the Moon's lit letter box (on the outer side) and on the Moon card. The 28 stations divide the wheel into equal segments of 12°51′26″, starting at 0° with Al-Sharatain and ending with Batn al-Hut.
 - **Mercury names:** whenever Mercury is on the dial, the name for its current degree appears inside Mercury's lit letter box and on its card. There are 72 names, each covering 5°, starting at 0° with Vehuiah and ending with Mumiah at 355–360°.
 - **Jupiter names:** whenever Jupiter is on the dial, the name for its current position appears inside Jupiter's lit letter box and on its card. There are 12 names, each covering 30°, starting at Polaris (0°) with Malchjdael and ending with Jophaniel at 330–360°.
+- **Saturn names:** whenever Saturn is on the dial, the name for its current position appears inside Saturn's lit letter box and on its card. There are 5 names, each covering 72°, starting at Polaris (0°): Agiel (0–72°), Arathron (72–144°), Cassiel (144–216°), Machatan (216–288°) and Uriel (288–360°).
 
 - **Horizon circle:** a green circle around the Earth marks the horizon. A body outside the circle is above the horizon, and the farther out it sits, the higher it is in the sky. A body inside the circle is below the horizon and is shown dimmer. Faint rings mark +30° and +60° above the horizon and −30° and −60° below it.
 
@@ -39,6 +40,6 @@ The Builder's Notes section works only when the page is opened in Claude. Everyw
 
 ## Credits
 
-Build number 0_29. Created by Khalil Shabazz, assembled by Claude.
+Build number 0_30. Created by Khalil Shabazz, assembled by Claude.
 
 Sky calculator: [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, MIT License. Its license notice is kept inside `index.html`.
