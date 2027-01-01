@@ -45,12 +45,11 @@ body{background:transparent!important}
 .loc{background:color-mix(in srgb,var(--panel) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:12px;padding-inline:12px}
 .brand{text-shadow:0 0 16px color-mix(in srgb,var(--glowc) 70%,transparent)}
 @media (prefers-reduced-motion:no-preference){
-  .bg .gear{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+  .bg .gear{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite;will-change:transform}
   .bg .gear.ccw{animation-direction:reverse}
   .bg .fly{animation:drift 7s ease-in-out infinite alternate}
   .bg .fly:nth-child(2n){animation-duration:9s;animation-delay:-3s}
-  .bg .fly:nth-child(3n){animation-duration:11s;animation-delay:-5s}
-  .bg .rays{animation:pulse 9s ease-in-out infinite alternate}}
+  .bg .fly:nth-child(3n){animation-duration:11s;animation-delay:-5s}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes drift{0%{transform:translate(0,0);opacity:.35}100%{transform:translate(14px,-26px);opacity:1}}
 @keyframes pulse{from{opacity:.3}to{opacity:.55}}
@@ -159,7 +158,7 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04e
   </g>
   <g fill="var(--far)" opacity=".75"><g id="gFar"></g></g>
   <g fill="var(--mid)" opacity=".9"><g id="gMid"></g></g>
-  <g fill="var(--near)" filter="url(#rim)"><g id="gNear"></g></g>
+  <g fill="var(--near)" stroke="var(--glowc)" stroke-width="1.3" stroke-opacity=".5"><g id="gNear"></g></g>
   <g fill="var(--glowc)" filter="url(#glow)">
     <circle class="fly" cx="90" cy="700" r="2.4"/><circle class="fly" cx="250" cy="640" r="2"/><circle class="fly" cx="430" cy="760" r="2.6"/><circle class="fly" cx="610" cy="640" r="2"/><circle class="fly" cx="760" cy="815" r="2.4"/><circle class="fly" cx="930" cy="700" r="2.2"/><circle class="fly" cx="1080" cy="760" r="2.6"/><circle class="fly" cx="1190" cy="600" r="2"/><circle class="fly" cx="1360" cy="560" r="2.4"/><circle class="fly" cx="530" cy="560" r="1.8"/><circle class="fly" cx="1150" cy="480" r="1.8"/>
   </g>
@@ -173,7 +172,7 @@ return d+hole(0,0,r*.2)}
 function chain(id,s,links,glow){const host=document.getElementById(id);let g={N:s[0],x:s[1],y:s[2],phi:0,dir:1};const all=[g];
 for(const [N,th] of links){const D=m*(g.N+N)/2,t1=(th-g.phi)/(360/g.N);g={N,x:g.x+D*Math.cos(R(th)),y:g.y+D*Math.sin(R(th)),phi:th+180-(360/N)*(.5-t1),dir:-g.dir};all.push(g)}
 for(const G of all){const o=document.createElementNS(ns,"g");o.setAttribute("transform",`translate(${f(G.x)} ${f(G.y)}) rotate(${f(G.phi)})`);
-const r=m*G.N/2;o.innerHTML=`<g class="gear${G.dir<0?" ccw":""}" style="animation-duration:${f(G.N*1.6)}s"><circle r="${f(r+m)}" fill="none"/><path fill-rule="evenodd" d="${path(G.N)}"/>${glow?`<circle r="${f(r*.2+4)}" fill="none" stroke="var(--glowc)" stroke-width="2.5" filter="url(#glow)"/>`:""}</g>`;host.appendChild(o)}}
+const r=m*G.N/2;o.innerHTML=`<g class="gear${G.dir<0?" ccw":""}" style="animation-duration:${f(G.N*1.6)}s"><circle r="${f(r+m)}" fill="none"/><path fill-rule="evenodd" d="${path(G.N)}"/>${glow?`<circle r="${f(r*.2+4)}" fill="none" stroke="var(--glowc)" stroke-width="2.5" stroke-opacity=".8"/>`:""}</g>`;host.appendChild(o)}}
 chain("gFar",[48,1290,120],[[20,200],[30,150]]);chain("gFar",[30,110,150],[[16,20],[24,80]]);
 chain("gMid",[34,560,780],[[18,-30],[28,10],[16,-60]]);chain("gMid",[22,40,560],[[14,-10]]);
 chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,1280,820],[[20,215],[30,170],[16,250]],1);})();
@@ -245,7 +244,7 @@ chain("gNear",[40,170,850],[[18,-50],[26,-10],[14,-80]],1);chain("gNear",[44,128
       <div class="full row"><span class="err" id="nErr"></span><button type="submit" class="primary">Post note</button></div>
     </form>
     <div id="posts"><div class="empty" id="nStatus">Loading notes…</div></div>
-    <p class="credit">Build number 0_30 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
+    <p class="credit">Build number 0_32 · Triad Explorer · Names · Created by Khalil Shabazz, assembled by Claude.</p>
   </section>
 </div>
 
@@ -554,13 +553,17 @@ const jupIdx=d=>Math.min(11,Math.floor(norm(d)/30));
 // Saturn names: 5 names, each covering 72°, starting at Polaris (0°) with Agiel and ending with Uriel (288–360°)
 const SAT_NAMES=["Agiel", "Arathron", "Cassiel", "Machatan", "Uriel"];
 const satIdx=d=>Math.min(4,Math.floor(norm(d)/72));
+// Mars names (Martian Beings): 36 names, each covering 10°, starting at Polaris (0°) with Rarum and ending with Odorom (350–360°)
+const MARS_NAMES=["Rarum", "Gibsir", "Rahol", "Adica", "Agricol", "Fifal", "Imini", "Kolluir", "Ibnahim", "Ititz", "Urodu", "Irkamon", "Oksos", "Otobir", "Kutruc", "Idia", "Abodir", "Idida", "Cibor", "Asor", "Abodil", "Skorpia", "Vilusia", "Koroum", "Sagitor", "Agilah", "Boram", "Absalom", "Istriah", "Abdomon", "Anator", "Ilutria", "Obola", "Pisiar", "Filista", "Odorom"];
+const marsIdx=d=>Math.min(35,Math.floor(norm(d)/10));
 // Name sets by body: which list, how its range reads, label and colour. Shown only while that body is on the dial.
 const NAMESETS={
  sun:{of:sunNameOf,range:sunNameRange,label:"Sun name",c:"var(--sun)",gl:"var(--sunglow)",pref:"in"},
  moon:{of:moonNameOf,range:moonNameRange,label:"Lunar station",c:"var(--moon)",gl:"var(--moon)",pref:"out"},
  mercury:{of:d=>MERC_NAMES[mercIdx(d)],range:d=>{const i=mercIdx(d);return `name ${i+1}, ${i*5}–${i*5+5}°`},label:"Mercury name",c:"var(--merc)",gl:"var(--mercglow)",pref:"out"},
  jupiter:{of:d=>JUP_NAMES[jupIdx(d)],range:d=>{const i=jupIdx(d);return `name ${i+1}, ${i*30}–${i*30+30}°`},label:"Jupiter name",c:"var(--jup)",gl:"var(--jupglow)",pref:"out"},
- saturn:{of:d=>SAT_NAMES[satIdx(d)],range:d=>{const i=satIdx(d);return `name ${i+1}, ${i*72}–${i*72+72}°`},label:"Saturn name",c:"var(--sat)",gl:"var(--satglow)",pref:"out"}};
+ saturn:{of:d=>SAT_NAMES[satIdx(d)],range:d=>{const i=satIdx(d);return `name ${i+1}, ${i*72}–${i*72+72}°`},label:"Saturn name",c:"var(--sat)",gl:"var(--satglow)",pref:"out"},
+ mars:{of:d=>MARS_NAMES[marsIdx(d)],range:d=>{const i=marsIdx(d);return `name ${i+1}, ${i*10}–${i*10+10}°`},label:"Martian name",c:"var(--mars)",gl:"var(--marsglow)",pref:"out"}};
 const RAD={in:118.5,out:144.6};
 function nameText(){const el=mk("text",{class:"bodyname","text-anchor":"middle","dominant-baseline":"central"}),tip=mk("title",{},el),tx=document.createTextNode("");el.appendChild(tx);return {el,tip,tx}}
 const NAMEEL=[nameText(),nameText()];
